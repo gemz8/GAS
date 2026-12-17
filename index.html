@@ -105,11 +105,6 @@
     padding:.6rem .8rem;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:.35rem;
   }
   .nav-links>a:hover,.nav-links>button:hover{background:rgba(255,255,255,.10);color:#fff}
-  .nav-admin{
-    border:1px solid var(--gold-soft)!important;color:var(--gold)!important;
-    padding:.55rem 1.05rem!important;font-weight:600!important;
-  }
-  .nav-admin:hover{background:rgba(242,176,78,.14)!important}
   .burger{display:none;margin-left:auto;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;width:44px;height:44px;font-size:1.15rem}
   .services-menu{
     display:none;
@@ -386,7 +381,7 @@
   .admin h3{margin:0 0 .85rem;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
   .field{display:grid;gap:.38rem;margin-bottom:.85rem}
   .field label{font-size:.8rem;font-weight:600;color:rgba(255,255,255,.82)}
-  .field input[type="text"],.field textarea,.field select{
+  .field input[type="text"],.field input[type="password"],.field textarea,.field select{
     width:100%;background:#02070f;border:1px solid rgba(255,255,255,.24);color:#fff;
     border-radius:10px;padding:.62rem .75rem;font-family:inherit;font-size:.92rem;
   }
@@ -416,6 +411,45 @@
   .admin .btn{width:100%;justify-content:center}
   .admin .btn.ghost{background:none;color:#fff;border-color:rgba(255,255,255,.3)}
   input[type="file"].sr{display:none}
+
+  /* ---------- Owner admin lock screen (separate, not in public menu) ---------- */
+  .admin-lock{
+    position:fixed;z-index:97;inset:0;display:none;place-items:center;
+    padding:1rem;padding-bottom:max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background:rgba(0,2,8,.78);backdrop-filter:blur(6px);
+  }
+  .admin-lock.open{display:grid}
+  .lock-card{
+    width:min(420px,100%);max-height:calc(100svh - 2rem);overflow:auto;
+    background:#050d1a;color:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:1.6rem 1.5rem 1.4rem;box-shadow:0 34px 90px rgba(0,0,0,.8);
+    animation:page-in .28s ease;
+  }
+  .lock-badge{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:1rem;
+    border:1px solid var(--gold-soft);background:rgba(242,176,78,.08);color:var(--gold);
+  }
+  .lock-badge svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lock-card h2{margin:0;font-family:"Cinzel",serif;font-size:1.25rem;letter-spacing:.1em}
+  .lock-card .lock-sub{margin:.5rem 0 1.2rem;color:var(--muted);font-size:.88rem;line-height:1.65}
+  .lock-card .btn{width:100%;justify-content:center}
+  .lock-card .btn.ghost{background:none;color:#fff;border-color:rgba(255,255,255,.3)}
+  .lock-error{display:none;margin:0 0 .9rem;padding:.65rem .85rem;border-radius:10px;
+    background:rgba(255,80,80,.12);border:1px solid rgba(255,120,120,.5);color:#ffb3b3;font-size:.85rem;line-height:1.5}
+  .lock-error.show{display:block}
+  .lock-links{display:grid;gap:.35rem;margin-top:.9rem;text-align:center}
+  .lock-links button{background:none;border:0;color:var(--blue);font-size:.86rem;font-weight:600;padding:.55rem;min-height:42px;text-decoration:underline}
+  .lock-links button:hover{color:var(--gold)}
+  .show-pw{display:flex;align-items:center;gap:.55rem;font-size:.83rem;color:rgba(255,255,255,.75);margin:-.2rem 0 .95rem;cursor:pointer;min-height:36px}
+  .show-pw input{width:18px;height:18px;accent-color:var(--gold)}
+  .lock-warn{margin:0 0 1rem;padding:.7rem .85rem;border-radius:10px;line-height:1.6;font-size:.85rem;
+    background:rgba(242,176,78,.10);border:1px solid var(--gold-soft);color:#ffe1a8}
+  .admin-lock-btn{
+    margin-left:auto;border:1px solid var(--gold-soft);color:var(--gold);background:rgba(242,176,78,.07);
+    border-radius:999px;padding:.5rem 1rem;font-size:.82rem;font-weight:700;min-height:42px;
+  }
+  .admin-lock-btn:hover{background:rgba(242,176,78,.16)}
+  .admin-head .icon-btn{margin-left:0}
 
   .toast{
     position:fixed;z-index:120;left:50%;bottom:calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -571,7 +605,6 @@
           <button type="button" id="servicesBtn" aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">▾</span></button>
           <a href="#" data-nav="gallery">Image Gallery</a>
           <a href="#" data-nav="contact">Contact</a>
-          <button type="button" class="nav-admin" data-open-admin>Admin</button>
         </nav>
         <button class="burger" id="burger" aria-label="Open menu">☰</button>
 
@@ -648,7 +681,6 @@
       <h3>Resources</h3>
       <button type="button" data-nav="gallery">Image Gallery</button>
       <button type="button" data-nav="contact">Contact</button>
-      <button type="button" data-open-admin>Admin <span class="new">New</span></button>
       <button type="button" data-nav="home">Home</button>
     </nav>
 
@@ -698,11 +730,36 @@
   <div class="admin-head">
     <div>
       <h2>Admin</h2>
-      <span>Website settings</span>
+      <span>Owner only — website settings</span>
     </div>
+    <button class="admin-lock-btn" id="adminLockBtn" type="button">🔒 Lock</button>
     <button class="icon-btn" id="adminClose" aria-label="Close admin">✕</button>
   </div>
   <div class="admin-body">
+
+    <section>
+      <h3>Owner Password</h3>
+      <p class="admin-note" style="margin-bottom:.9rem">Admin is separate and only for you. Visitors cannot see an Admin link — open Admin only by adding <b>#admin</b> to the website address. Your password is saved in this browser only and is never inside the downloaded <b>index.html</b> file.</p>
+      <form id="changePwForm" autocomplete="off">
+        <div class="field">
+          <label for="currentPw">Current password</label>
+          <input type="password" id="currentPw" autocomplete="current-password" />
+        </div>
+        <div class="field">
+          <label for="newPw">New password (minimum 6 characters)</label>
+          <input type="password" id="newPw" autocomplete="new-password" minlength="6" />
+        </div>
+        <div class="field">
+          <label for="newPw2">Type new password again</label>
+          <input type="password" id="newPw2" autocomplete="new-password" minlength="6" />
+        </div>
+        <label class="show-pw"><input type="checkbox" data-show-pw="changePwForm" /> Show passwords</label>
+        <p class="lock-error" id="changePwError" role="alert"></p>
+        <button class="btn gold" type="submit">Change Password</button>
+      </form>
+      <div style="height:.6rem"></div>
+      <button class="btn ghost" type="button" id="adminLogoutBtn">🔒 Lock Admin (Log Out)</button>
+    </section>
 
     <section>
       <h3>Logo &amp; Website Name</h3>
@@ -824,7 +881,7 @@
 
     <section>
       <h3>Save / Check File</h3>
-      <p class="admin-note">Changes show immediately for checking. Download the file below to keep this complete website <b>index.html</b> — logo, wording, service articles, all catalogues, gallery and contact details are saved inside that file.</p>
+      <p class="admin-note">Changes show immediately for checking. Download the file below to keep this complete website <b>index.html</b> — logo, wording, service articles, all catalogues, gallery and contact details are saved inside that file. Your owner password is <b>not</b> inside that file; the downloaded website keeps the same separate Admin, opened only with <b>#admin</b> and your password.</p>
       <div style="height:.8rem"></div>
       <button class="btn gold" type="button" id="downloadHtml">⬇ Download index.html</button>
       <div style="height:.6rem"></div>
@@ -833,6 +890,68 @@
 
   </div>
 </aside>
+
+<!-- Owner admin lock screen: opens only from #admin / ?admin=1, never from public menu -->
+<div class="admin-lock" id="adminLock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div class="lock-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.6"/></svg>
+    </div>
+    <h2 id="lockTitle">Owner Admin</h2>
+    <p class="lock-sub" id="lockSub">This area is only for the website owner. Enter your password to open Admin.</p>
+    <p class="lock-error" id="lockError" role="alert"></p>
+
+    <!-- Later opens: enter password -->
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="loginPw">Owner password</label>
+        <input type="password" id="loginPw" autocomplete="current-password" />
+      </div>
+      <label class="show-pw"><input type="checkbox" data-show-pw="loginForm" /> Show password</label>
+      <button class="btn gold" type="submit">🔓 Open Admin</button>
+      <div class="lock-links">
+        <button type="button" id="forgotPwBtn">Owner forgot password? Reset password</button>
+        <button type="button" data-close-lock>Cancel — back to website</button>
+      </div>
+    </form>
+
+    <!-- First open: create owner password -->
+    <form id="createPwForm" autocomplete="off" style="display:none">
+      <div class="field">
+        <label for="createPw">Create owner password (minimum 6 characters)</label>
+        <input type="password" id="createPw" autocomplete="new-password" minlength="6" />
+      </div>
+      <div class="field">
+        <label for="createPw2">Type password again</label>
+        <input type="password" id="createPw2" autocomplete="new-password" minlength="6" />
+      </div>
+      <label class="show-pw"><input type="checkbox" data-show-pw="createPwForm" /> Show passwords</label>
+      <button class="btn gold" type="submit">Create Password &amp; Open Admin</button>
+      <div class="lock-links">
+        <button type="button" data-close-lock>Cancel — back to website</button>
+      </div>
+    </form>
+
+    <!-- Forgot password: clear old password, create new one -->
+    <form id="resetPwForm" autocomplete="off" style="display:none">
+      <p class="lock-warn"><b>Password reset:</b> your old password will be cleared from this browser, and the new password below will become your owner password. Only do this if you are the owner.</p>
+      <div class="field">
+        <label for="resetPw">New owner password (minimum 6 characters)</label>
+        <input type="password" id="resetPw" autocomplete="new-password" minlength="6" />
+      </div>
+      <div class="field">
+        <label for="resetPw2">Type new password again</label>
+        <input type="password" id="resetPw2" autocomplete="new-password" minlength="6" />
+      </div>
+      <label class="show-pw"><input type="checkbox" data-show-pw="resetPwForm" /> Show passwords</label>
+      <button class="btn gold" type="submit">Reset Password &amp; Open Admin</button>
+      <div class="lock-links">
+        <button type="button" id="resetCancelBtn">Back — I remember my password</button>
+        <button type="button" data-close-lock>Cancel — back to website</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1142,7 +1261,6 @@
   SERVICES.forEach(function(svc, i){ mobileBtn(svc.title, "0" + (i + 1), function(){ openService(i); }); });
   mobileBtn("Image Gallery", "", openGallery);
   mobileBtn("Contact", "", openContact);
-  mobileBtn("Admin", "", openAdmin);
   function closeMobile(){ mobileMenu.classList.remove("open"); state.menuOpen = false; }
   $("burger").addEventListener("click", function(){ mobileMenu.classList.add("open"); state.menuOpen = true; });
   $("mobileClose").addEventListener("click", closeMobile);
@@ -1176,7 +1294,7 @@
   $("pageBack").addEventListener("click", function(){ closePage(); goHome(); });
   overlay.addEventListener("click", function(){ closePage(); closeAdmin(); });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { closePage(); closeAdmin(); closeMobile(); toggleServices(false); }
+    if (e.key === "Escape") { closePage(); closeAdmin(); closeLock(); closeMobile(); toggleServices(false); }
   });
 
   function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
@@ -1496,25 +1614,273 @@
     });
   });
 
-  /* ---------- Admin ---------- */
-  var admin = $("admin");
-  function openAdmin(){
+  /* ---------- Owner Admin (separate, password only) ----------
+     No Admin link anywhere public. Owner opens Admin only by typing
+     #admin (or ?admin=1) at the end of the website address.
+     First open: owner creates a password. Only a salted hash is kept,
+     in this browser's localStorage — never plain text, never in the file. */
+  var admin = $("admin"), adminLock = $("adminLock");
+  var adminUnlocked = false;
+  var PW_KEY = "gemz-owner-admin-v1";
+  var memPw = null; /* fallback only if this browser blocks localStorage */
+
+  function storedPw(){
+    if (memPw) return memPw;
+    try {
+      var raw = window.localStorage.getItem(PW_KEY);
+      var obj = raw ? JSON.parse(raw) : null;
+      return (obj && obj.salt && obj.hash) ? obj : null;
+    } catch (e) { return null; }
+  }
+  function savePwRecord(record){
+    memPw = record;
+    try {
+      window.localStorage.setItem(PW_KEY, JSON.stringify(record));
+      memPw = null;
+      return true;
+    } catch (e) { return false; }
+  }
+  function clearPwRecord(){
+    memPw = null;
+    try { window.localStorage.removeItem(PW_KEY); } catch (e) {}
+  }
+  function randomSalt(){
+    var out = "";
+    try {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      bytes.forEach(function(b){ out += ("0" + b.toString(16)).slice(-2); });
+    } catch (e) {
+      for (var i = 0; i < 32; i++) out += Math.floor(Math.random() * 16).toString(16);
+    }
+    return out;
+  }
+  function fallbackHash(text){
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57, round, i, ch;
+    for (round = 0; round < 2000; round++) {
+      for (i = 0; i < text.length; i++) {
+        ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    }
+    function hex(n){ return ("0000000" + (n >>> 0).toString(16)).slice(-8); }
+    return hex(h2) + hex(h1) + hex(h1 ^ h2) + hex(Math.imul(h1, 31) ^ h2);
+  }
+  function hashPw(password, salt){
+    var text = salt + ":" + password;
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
+        .then(function(buf){
+          return Array.prototype.map.call(new Uint8Array(buf), function(b){
+            return ("0" + b.toString(16)).slice(-2);
+          }).join("");
+        })
+        .catch(function(){ return fallbackHash(text); });
+    }
+    return Promise.resolve(fallbackHash(text));
+  }
+  function setOwnerPassword(password){
+    var salt = randomSalt();
+    return hashPw(password, salt).then(function(hash){
+      return savePwRecord({ salt:salt, hash:hash });
+    });
+  }
+  function verifyOwnerPassword(password){
+    var record = storedPw();
+    if (!record) return Promise.resolve(false);
+    return hashPw(password, record.salt).then(function(hash){ return hash === record.hash; });
+  }
+
+  function showFormError(el, msg){
+    el.textContent = msg || "";
+    el.classList.toggle("show", !!msg);
+  }
+  function clearPasswordFields(){
+    adminLock.querySelectorAll('input[type="password"]').forEach(function(i){ i.value = ""; });
+    ["currentPw", "newPw", "newPw2"].forEach(function(id){ $(id).value = ""; });
+    adminLock.querySelectorAll("[data-show-pw]").forEach(function(box){
+      box.checked = false;
+      var form = $(box.getAttribute("data-show-pw"));
+      if (form) form.querySelectorAll('input[type="password"], input[data-pw-shown]')
+        .forEach(function(i){ i.type = "password"; i.removeAttribute("data-pw-shown"); });
+    });
+  }
+  function validNewPassword(pw, pw2, errorEl){
+    if (!pw || pw.length < 6) {
+      showFormError(errorEl, "Password must be minimum 6 characters. Please type a longer password.");
+      return false;
+    }
+    if (pw !== pw2) {
+      showFormError(errorEl, "The two passwords do not match. Please type the same password twice.");
+      return false;
+    }
+    showFormError(errorEl, "");
+    return true;
+  }
+
+  function isAdminUrl(){
+    return window.location.hash === "#admin" ||
+      /[?&]admin(=1)?(&|$)/.test(window.location.search || "");
+  }
+  function cleanAdminUrl(){
+    if (!isAdminUrl()) return;
+    try {
+      var search = (window.location.search || "")
+        .replace(/([?&])admin(=1)?(&|$)/, function(m, p1, p2, p3){ return p3 === "&" ? p1 : ""; });
+      if (search === "?") search = "";
+      window.history.replaceState(null, "", window.location.pathname + search);
+    } catch (e) {}
+  }
+
+  function showLock(mode){
+    clearPasswordFields();
+    showFormError($("lockError"), "");
+    $("loginForm").style.display = mode === "login" ? "" : "none";
+    $("createPwForm").style.display = mode === "create" ? "" : "none";
+    $("resetPwForm").style.display = mode === "reset" ? "" : "none";
+    $("lockSub").textContent =
+      mode === "create"
+        ? "First time here: create your owner password below. After that, Admin opens only with this password. It is saved in this browser only — on a new computer or browser, create it again there."
+        : mode === "reset"
+          ? "Owner password reset. Clear the old password and create a new one below."
+          : "This area is only for the website owner. Enter your password to open Admin.";
+    adminLock.classList.add("open");
+    state.lockOpen = true;
+    var first = mode === "create" ? $("createPw") : mode === "reset" ? $("resetPw") : $("loginPw");
+    setTimeout(function(){ first.focus(); }, 60);
+  }
+  function hideLock(){
+    adminLock.classList.remove("open");
+    state.lockOpen = false;
+    clearPasswordFields();
+    showFormError($("lockError"), "");
+  }
+  function closeLock(){
+    if (!adminLock.classList.contains("open")) return;
+    hideLock();
+    cleanAdminUrl();
+  }
+  function openAdminPanel(){
+    hideLock();
     admin.classList.add("open");
     overlay.classList.add("open");
     state.adminOpen = true;
     $("adminClose").focus();
   }
+  function requestAdmin(){
+    if (adminUnlocked) { openAdminPanel(); return; }
+    showLock(storedPw() ? "login" : "create");
+  }
+  function openAdmin(){ requestAdmin(); }
   function closeAdmin(){
     if (!admin.classList.contains("open")) return;
     admin.classList.remove("open");
     if (!state.modalOpen) overlay.classList.remove("open");
     state.adminOpen = false;
+    cleanAdminUrl();
     renderCurrentPage();
   }
-  document.querySelectorAll("[data-open-admin]").forEach(function(b){
-    b.addEventListener("click", openAdmin);
-  });
+  function lockAdmin(){
+    adminUnlocked = false;
+    clearPasswordFields();
+    showFormError($("changePwError"), "");
+    closeAdmin();
+    hideLock();
+    cleanAdminUrl();
+    toast("Admin locked 🔒 Only you can open it with your password.");
+  }
   $("adminClose").addEventListener("click", closeAdmin);
+  $("adminLockBtn").addEventListener("click", lockAdmin);
+  $("adminLogoutBtn").addEventListener("click", lockAdmin);
+  document.querySelectorAll("[data-close-lock]").forEach(function(b){
+    b.addEventListener("click", closeLock);
+  });
+  adminLock.addEventListener("click", function(e){ if (e.target === adminLock) closeLock(); });
+  document.querySelectorAll("[data-show-pw]").forEach(function(box){
+    box.addEventListener("change", function(){
+      var form = $(box.getAttribute("data-show-pw"));
+      if (!form) return;
+      form.querySelectorAll('input[type="password"], input[data-pw-shown]').forEach(function(i){
+        i.type = box.checked ? "text" : "password";
+        if (box.checked) i.setAttribute("data-pw-shown", "1");
+        else i.removeAttribute("data-pw-shown");
+      });
+    });
+  });
+
+  $("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = $("loginPw").value;
+    if (!pw) { showFormError($("lockError"), "Please type your owner password."); return; }
+    verifyOwnerPassword(pw).then(function(ok){
+      if (ok) {
+        adminUnlocked = true;
+        openAdminPanel();
+        toast("Welcome back, owner ✓ Admin opened.");
+      } else {
+        showFormError($("lockError"),
+          "Wrong password. Please try again — or use “Owner forgot password? Reset password” below.");
+        $("loginPw").value = "";
+        $("loginPw").focus();
+      }
+    });
+  });
+  $("createPwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = $("createPw").value, pw2 = $("createPw2").value;
+    if (!validNewPassword(pw, pw2, $("lockError"))) return;
+    setOwnerPassword(pw).then(function(saved){
+      adminUnlocked = true;
+      openAdminPanel();
+      toast(saved
+        ? "Owner password created ✓ Admin is only for you now."
+        : "Owner password created for this visit ✓ This browser blocked saving it for next time.");
+    });
+  });
+  $("forgotPwBtn").addEventListener("click", function(){ showLock("reset"); });
+  $("resetCancelBtn").addEventListener("click", function(){ showLock("login"); });
+  $("resetPwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = $("resetPw").value, pw2 = $("resetPw2").value;
+    if (!validNewPassword(pw, pw2, $("lockError"))) return;
+    clearPwRecord(); /* old password cleared first */
+    setOwnerPassword(pw).then(function(saved){
+      adminUnlocked = true;
+      openAdminPanel();
+      toast(saved
+        ? "Password reset ✓ Your new owner password is saved in this browser."
+        : "Password reset for this visit ✓ This browser blocked saving it for next time.");
+    });
+  });
+  $("changePwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var current = $("currentPw").value, pw = $("newPw").value, pw2 = $("newPw2").value;
+    var errorEl = $("changePwError");
+    if (!current) { showFormError(errorEl, "Please type your current password first."); return; }
+    verifyOwnerPassword(current).then(function(ok){
+      if (!ok) {
+        showFormError(errorEl, "Current password is wrong. Please type it again.");
+        $("currentPw").value = "";
+        $("currentPw").focus();
+        return;
+      }
+      if (!validNewPassword(pw, pw2, errorEl)) return;
+      setOwnerPassword(pw).then(function(saved){
+        clearPasswordFields();
+        showFormError(errorEl, "");
+        toast(saved
+          ? "Owner password changed ✓ Use the new password next time."
+          : "Owner password changed for this visit ✓ This browser blocked saving it for next time.");
+      });
+    });
+  });
+
+  window.addEventListener("hashchange", function(){
+    if (isAdminUrl()) requestAdmin();
+  });
 
   function readImage(file, done, opts){
     if (!file) return;
@@ -1915,8 +2281,29 @@
       });
       var pause = clone.querySelector("#pauseBtn");
       if (pause) { pause.textContent = "❚❚ Pause turning"; pause.setAttribute("aria-pressed", "false"); }
-      /* keep typed admin values in the file */
+      /* Owner password NEVER goes into the downloaded file:
+         clear every password field and reset the lock screen. */
+      clone.querySelectorAll('input[type="password"], input[data-pw-shown]').forEach(function(el){
+        el.setAttribute("type", "password");
+        el.removeAttribute("value");
+        el.removeAttribute("data-pw-shown");
+      });
+      clone.querySelectorAll("[data-show-pw]").forEach(function(el){ el.removeAttribute("checked"); });
+      ["lockError", "changePwError"].forEach(function(id){
+        var el = clone.querySelector("#" + id);
+        if (el) { el.textContent = ""; el.classList.remove("show"); }
+      });
+      var lockSub = clone.querySelector("#lockSub");
+      if (lockSub) lockSub.textContent = "This area is only for the website owner. Enter your password to open Admin.";
+      var loginForm = clone.querySelector("#loginForm");
+      if (loginForm) loginForm.removeAttribute("style");
+      ["createPwForm", "resetPwForm"].forEach(function(id){
+        var el = clone.querySelector("#" + id);
+        if (el) el.setAttribute("style", "display:none");
+      });
+      /* keep typed admin values in the file (password fields excluded) */
       admin.querySelectorAll("input[id],textarea[id],select[id]").forEach(function(live){
+        if (["currentPw", "newPw", "newPw2"].indexOf(live.id) !== -1) return;
         var copy = clone.querySelector("#" + live.id);
         if (!copy) return;
         if (live.tagName === "TEXTAREA") copy.textContent = live.value;
@@ -1965,6 +2352,7 @@
   applyStrip();
   applyName();
   applyHeadline();
+  if (isAdminUrl()) requestAdmin();
 })();
 </script>
 </body>
