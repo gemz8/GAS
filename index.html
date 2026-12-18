@@ -519,8 +519,25 @@
   .model-photo .badge{position:absolute;top:.7rem;left:.7rem;background:rgba(3,10,22,.78);color:var(--gold);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-radius:999px;padding:.32rem .7rem}
   .model-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
   .model-body h3{margin:0;font-size:1.05rem;line-height:1.35}
-  .model-body p{margin:0;color:#5a6d84;font-size:.9rem;line-height:1.65;flex:1}
-  .model-body .btn{align-self:flex-start;margin-top:.35rem}
+  .model-headline{margin:0;color:#5a6d84;font-size:.9rem;line-height:1.5;flex:1}
+  .model-body .more-btn{width:100%;justify-content:center;margin-top:.55rem;min-height:48px;font-size:.95rem}
+  .catalogue-intro{max-width:850px;background:#071426;color:#fff;border-radius:18px;padding:1.25rem 1.35rem;margin:0 0 1.2rem}
+  .catalogue-intro h3{margin:0 0 .45rem;font-family:"Cinzel",serif;font-size:1.3rem;letter-spacing:.05em;color:var(--gold)}
+  .catalogue-intro p{margin:0;color:rgba(255,255,255,.86);line-height:1.75}
+  .detail-back{margin-bottom:1rem}
+  .detail-hero{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;max-height:560px;display:grid;place-items:center;background:#04101f}
+  .detail-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .detail-hero .initial{font-family:"Cinzel",serif;font-size:6rem;font-weight:700;color:rgba(255,255,255,.94);text-shadow:0 8px 34px rgba(0,0,0,.5)}
+  .detail-head{margin:1.35rem 0 .4rem}
+  .detail-head h2{margin:.55rem 0 0;font-family:"Cinzel",serif;font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.18;letter-spacing:.04em;color:#0b1626}
+  .detail-head .detail-short{margin:.5rem 0 0;font-size:1.08rem;font-weight:600;color:#8a5a12;line-height:1.55}
+  .use-chip{display:inline-flex;align-items:center;min-height:34px;padding:.35rem .85rem;border-radius:999px;background:#fff3d9;border:1px solid #f0cf8f;color:#7a4d08;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .detail-video{margin:1.25rem 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .detail-video iframe,.detail-video video{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}
+  .detail-desc{max-width:850px;margin-top:1.1rem}
+  .detail-use{max-width:850px;background:#fff;border:1px solid #e2e9f2;border-radius:16px;padding:1rem 1.1rem;margin-top:1.2rem}
+  .detail-use b{display:block;margin-bottom:.3rem}
+  .detail-use span{color:#5a6d84;line-height:1.65}
   .empty-note{border:1.5px dashed #c9d6e6;border-radius:16px;padding:1.4rem;text-align:center;color:#5a6d84;line-height:1.7;background:#fff}
   .gallery-photo{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;min-height:190px;color:#fff;text-align:left;background:#04101f;width:100%}
   .gallery-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -574,7 +591,11 @@
   .thumb.wide{width:76px;height:58px;border-radius:10px}
   @media (max-width:760px){
     .contact-grid{grid-template-columns:1fr}
-    .model-grid{grid-template-columns:1fr}
+    .model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+    .model-body{padding:.75rem .8rem .85rem}
+    .model-body h3{font-size:.95rem}
+    .model-headline{font-size:.82rem}
+    .detail-hero{aspect-ratio:4/3}
     .page-hero .hero-icon{width:72px;height:72px}
   }
 
@@ -938,13 +959,13 @@
 
     <section class="wide">
       <h3>Service Pages — Image &amp; Article</h3>
-      <p class="admin-note" style="margin-bottom:.9rem">Open a service below: change its name, upload the turning-card image and the big page image, write the article that explains the service, and manage its catalogue items (photo, name, description).</p>
+      <p class="admin-note" style="margin-bottom:.9rem">Open a service below: change its name, upload the turning-card image and the big page image, write the article that explains the service, and manage its catalogue items. Catalogue cards show <b>only image + headline + More button</b> — the full description, category/use and video show on the More page.</p>
       <div id="adminServices"></div>
     </section>
 
     <section>
       <h3>Service Catalogues</h3>
-      <p class="admin-note">Every service page has its own catalogue — like the AI Model Bank. Open a service in <b>Service Pages</b> above to add, edit or delete its catalogue items: photo, name and description for each item.</p>
+      <p class="admin-note">Every service page has its own catalogue — like the AI Model Bank. Open a service in <b>Service Pages</b> above to add, edit or delete its catalogue items: image, name/model name, short headline, description, category/use and optional video link (Vimeo or MP4, no YouTube). Cards show only image + headline + <b>More</b>; clicking More opens the detail page. Then click <b>Save to Cloud</b>.</p>
     </section>
 
     <section class="wide">
@@ -1134,11 +1155,11 @@
       icon:'<path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.2 4.5l-2.4 15"/>',
       desc:"Fast, beautiful websites with your own admin page — change wording, upload images and logo, move home page sections up and down yourself. No need to call a developer for every small change.",
       features:[["Your own admin page","Change text, images and logo yourself."],["Mobile friendly","Perfect on phone, tablet and computer."],["Fast hosting","Uploaded to modern cloud hosting."],["Contact buttons","WhatsApp, call, email and map built in."]] },
-    { title:"AI Model Bank", short:"AI models ready for your business",
+    { title:"AI Model Bank", short:"AI model images & videos for your brand",
       grad:"linear-gradient(135deg,#3a2a05,#b8860b 45%,#f2b04e 75%,#ffe1a8)",
       icon:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/><circle cx="12" cy="12" r="1.6"/>',
-      desc:"A bank of ready AI models for business work — writing, images, customer replies, product posts and more. Pick a model, give your details, and get professional results in minutes.",
-      features:[["Ready AI models","For posts, writing, images and replies."],["Business wording","Professional text in your style."],["Fast results","Minutes, not days."],["New models added","The bank keeps growing."]] },
+      desc:"We create AI model images and videos for your brand — brand ambassadors, product presentations, advertisements and social media promotions, without a real photoshoot.",
+      features:[["Brand ambassadors","An AI model face for your brand."],["Product presentations","Your product shown and explained on video."],["Ads & social media","Images and videos for sales and marketing."],["No real photoshoot","No studio, no travel, no model booking."]] },
     { title:"Other Service", short:"Tell us your idea — we build it",
       grad:"linear-gradient(135deg,#0d4d2e,#1fae6b 55%,#b8f26d)",
       icon:'<path d="M12 3.5 14 9l5.5 1.6L15 14l.4 5.7L12 16.4l-3.4 3.3L9 14 4.5 10.6 10 9l2-5.5Z"/>',
@@ -1154,7 +1175,7 @@
     "One cloud system to manage your whole business: customers, sales, stock, invoices, payments and staff. Instead of notebooks and scattered files, everything is in one safe place that you can open from any computer or phone.\n\nThe owner sees full reports — daily sales, who owes money, which products move fast. Staff logins show each person only their own work, so your business information stays protected while your team works faster.\n\nWhether you run a shop, a gem business, a hotel or a service company, we set up the system around the way you already work, and train you step by step.",
     "Software made for your exact business work — not a ready-made box that forces you to change how you work. We listen to your daily process first, then build screens, buttons and reports the way you need them.\n\nYour data is stored safely in the cloud with backups, so a broken or stolen computer never loses your business records. Open your software from the office, home or on the road, on computer, tablet or phone.\n\nStart with the most important part, then grow: add new options, users and reports when your business grows. You pay for what you need, when you need it.",
     "Fast, beautiful websites that work for your business day and night. Your customers can see your services, photos and prices, then contact you with one tap — WhatsApp, call, email and map buttons are built in.\n\nEvery website comes with your own admin page. Change wording, upload images and logo, add new items and move home page sections up and down yourself — no need to call a developer and wait for every small change.\n\nYour site is mobile friendly, loads fast on modern cloud hosting, and is made to look premium on phone, tablet and computer. Tell us your idea, and we will design a website your customers trust.",
-    "A bank of ready AI models for real business work — writing, product posts, customer replies, images and more. Pick a model from the catalogue below, give your details, and get professional results in minutes instead of hours.\n\nEach model is made for a clear job: a post writer for your offers, a reply assistant for customer messages, a wording helper for your website. You do not need AI knowledge — we set the model up for your business and show you how to use it.\n\nNew models are added to the bank regularly. Browse the catalogue, choose the model you like, and contact us to start using it in your business.",
+    "AI Models for Sales & Marketing\n\nWe create AI model images and videos for your brand — brand ambassadors, product presentations, advertisements and social media promotions, without a real photoshoot.\n\nChoose a model from the catalogue below and tap More to see the big image, video and full details. We can dress the model in your brand style, place your product in the model's hands, and make images and short videos for Facebook, Instagram, TikTok, WhatsApp and your website.\n\nPerfect for jewellery, fashion, hotels, real estate, restaurants and any business that needs a beautiful face to present and sell. New models are added to the bank regularly — tell us the look you need, and we will create your brand ambassador.",
     "Have a different digital idea? A QR system for your shop, a booking page, an online catalogue, a special tool for your trade — tell us what you need, in simple words, and we will plan the best solution with you.\n\nWe explain the options honestly: what it will do, how long it takes and the clear price before we start. Then we build step by step, and you check each stage so the final result is exactly what you imagined.\n\nAfter delivery we stay with you for support and future changes. Your idea plus our technology can become your next business advantage."
   ];
   SERVICES.forEach(function(svc, i){
@@ -1173,12 +1194,18 @@
     "linear-gradient(135deg,#0d4d2e,#1fae6b 60%,#b8f26d)"
   ];
   var MODELS = [
-    { name:"Business Post Writer", img:"", desc:"Give your offer and product details — this model writes a ready Facebook / Instagram post with headline, description and hashtags in your style." },
-    { name:"Customer Reply Assistant", img:"", desc:"Fast, polite replies for WhatsApp and Facebook messages. Price answers, delivery details and thank-you messages written professionally." },
-    { name:"Luxury Poster Maker", img:"", desc:"Premium poster wording and layout ideas for gems, jewellery and luxury products — elegant headlines that make customers stop and look." },
-    { name:"Website Wording Helper", img:"", desc:"Clear, professional wording for your website pages: home page, services, about and contact — written to turn visitors into customers." },
-    { name:"Product Description Writer", img:"", desc:"Selling descriptions for your catalogue products. Features, benefits and a strong call to action for every item you sell." },
-    { name:"Caption & Hashtag Maker", img:"", desc:"Short, catchy captions with the right hashtags for TikTok, Instagram Reels and YouTube Shorts, matched to your video or photo." }
+    { name:"Brand Ambassador Model", headline:"Brand Ambassador for Jewellery & Luxury", category:"Jewellery / Luxury", img:"", video:"",
+      desc:"A premium AI brand ambassador for gems, jewellery and luxury brands.\n\nWe create elegant images and short videos with this model wearing or presenting your jewellery — for advertisements, social media promotions, shop displays and your website, without a real photoshoot.\n\nGood for: sales and marketing, brand ambassador campaigns, product launches and festival promotions." },
+    { name:"Product Presenter Model", headline:"Presents Your Product on Video", category:"Product Presentation", img:"", video:"",
+      desc:"This AI model holds, shows and presents your product in images and talking videos.\n\nPerfect when customers need to see the product clearly and hear why they should buy it — for Facebook, Instagram, TikTok, WhatsApp and your online catalogue.\n\nGood for: product sales, offer videos, new arrivals and price promotions." },
+    { name:"Social Media Model", headline:"For Facebook, Instagram & TikTok", category:"Social Media Marketing", img:"", video:"",
+      desc:"A fresh AI model made for daily social media promotions.\n\nWe create scroll-stopping images and short videos with your product, offer headline and brand colours, ready to post every day without booking a real model.\n\nGood for: daily posts, reels, stories, offers and brand awareness." },
+    { name:"Fashion Model", headline:"Clothing, Shoes & Accessories", category:"Fashion", img:"", video:"",
+      desc:"An AI fashion model for clothing, shoes, bags, watches and accessories.\n\nShow new collections in beautiful images and walking / posing videos, in the style and colours of your shop or brand.\n\nGood for: fashion shops, online stores, catalogue photos and seasonal collections." },
+    { name:"Hotel & Tourism Model", headline:"Hotels, Travel & Restaurants", category:"Hotel / Tourism", img:"", video:"",
+      desc:"A welcoming AI model for hotels, travel, restaurants and experiences.\n\nWe create images and videos of the model enjoying your place, food or service — made to make guests imagine themselves there and book with you.\n\nGood for: hotel promotions, restaurant offers, tour packages and booking campaigns." },
+    { name:"Business Presenter Model", headline:"For Ads, Websites & Promotions", category:"Business / Real Estate", img:"", video:"",
+      desc:"A professional AI presenter for business advertisements, websites and property promotions.\n\nThe model introduces your company, explains your service or presents a house, land or project in clear, trustworthy images and videos.\n\nGood for: real estate, company introductions, service advertisements and website videos." }
   ];
 
   /* Catalogue for EVERY service page (add / edit / delete in Admin,
@@ -1227,6 +1254,23 @@
     svc.catLabel = CAT_LABELS[i];
     svc.catalogue = (i === 5) ? MODELS : CATALOGUES[i];
   });
+  /* Catalogue item fields: name, headline (short words on the card),
+     desc (full description on the More page), category/use, video
+     (optional Vimeo / MP4 link) and img. Old cloud items saved before
+     these fields existed load safely: missing fields become empty,
+     the name alone is the card headline, and the old description is
+     kept for the detail page. */
+  function normalizeCatalogue(list){
+    if (!Array.isArray(list)) return list;
+    return list.map(function(item){
+      item = (item && typeof item === "object") ? item : {};
+      ["name","headline","desc","category","video","img"].forEach(function(k){
+        if (typeof item[k] !== "string") item[k] = "";
+      });
+      return item;
+    });
+  }
+  SERVICES.forEach(function(svc){ svc.catalogue = normalizeCatalogue(svc.catalogue); });
 
 
   /* Image Gallery photos (add / delete in Admin) */
@@ -1283,12 +1327,12 @@
         if (typeof saved[k] === "string") SERVICES[i][k] = saved[k];
       });
       if (Array.isArray(saved.features)) SERVICES[i].features = saved.features;
-      if (Array.isArray(saved.catalogue)) SERVICES[i].catalogue = saved.catalogue;
+      if (Array.isArray(saved.catalogue)) SERVICES[i].catalogue = normalizeCatalogue(saved.catalogue);
     });
   }
   if (Array.isArray(SAVED.models) &&
       !(SAVED.services && SAVED.services[5] && Array.isArray(SAVED.services[5].catalogue))) {
-    SERVICES[5].catalogue = SAVED.models;
+    SERVICES[5].catalogue = normalizeCatalogue(SAVED.models);
   }
   if (Array.isArray(SAVED.gallery)) GALLERY = SAVED.gallery;
   if (SAVED.contact) { for (var ck in CONTACT) if (typeof SAVED.contact[ck] === "string") CONTACT[ck] = SAVED.contact[ck]; }
@@ -1527,6 +1571,7 @@
   });
 
   function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function escAttr(t){ return esc(t).replace(/"/g, "&quot;"); }
 
   function articleHtml(text){
     return String(text || "").split(/\n\s*\n/).map(function(par){
@@ -1659,27 +1704,38 @@
       (CONTACT.phone ? '<a class="btn" href="tel:' + esc(digits(CONTACT.phone)) + '">Call ' + esc(CONTACT.phone) + "</a>" : "") +
       "</div>";
   }
+  /* Catalogue card: ONLY image + headline (name + short words) + More.
+     The description, category/use and video live on the More page. */
   function catalogueCardHtml(item, i, label){
     var initial = (item.name || label).trim().charAt(0).toUpperCase() || "G";
-    return '<article class="model-card" data-cat-card data-search="' + esc(((item.name || "") + " " + (item.desc || "")).toLowerCase()) + '">' +
+    var searchText = [item.name, item.headline, item.category, item.desc].join(" ").toLowerCase();
+    return '<article class="model-card" data-cat-card data-search="' + escAttr(searchText) + '">' +
       '<div class="model-photo" style="background:' + MODEL_GRADS[i % MODEL_GRADS.length] + '">' +
-        (item.img ? '<img src="' + item.img + '" alt="' + esc(item.name) + ' photo" />'
+        (item.img ? '<img src="' + escAttr(item.img) + '" alt="' + escAttr(item.name || label) + ' photo" />'
                   : '<span class="initial" aria-hidden="true">' + esc(initial) + "</span>") +
-        '<span class="badge">' + esc(label) + "</span></div>" +
+      "</div>" +
       '<div class="model-body"><h3>' + esc(item.name || label) + "</h3>" +
-      "<p>" + esc(item.desc || "") + "</p>" +
-      '<button class="btn gold" type="button" data-ask-item="' + esc(item.name || "") + '">Ask About This</button>' +
+      (item.headline ? '<p class="model-headline">' + esc(item.headline) + "</p>" : '<p class="model-headline"></p>') +
+      '<button class="btn gold more-btn" type="button" data-more-item="' + i +
+        '" aria-label="More about ' + escAttr(item.name || label) + '">More →</button>' +
       "</div></article>";
   }
-  function catalogueHtml(svc){
+  function catalogueHtml(svc, svcIndex){
     var items = svc.catalogue || [];
-    var heading = svc.title + " Catalogue";
+    var isModelBank = svcIndex === 5;
+    var intro = isModelBank
+      ? '<div class="catalogue-intro"><h3>AI Models for Sales &amp; Marketing</h3>' +
+        "<p>We create AI model images and videos for your brand — brand ambassadors, " +
+        "product presentations, advertisements and social media promotions, without a real photoshoot.</p></div>"
+      : "";
+    var heading = isModelBank ? "AI Model Bank Catalogue" : svc.title + " Catalogue";
     if (!items.length) {
-      return '<h3 class="section-title">' + esc(heading) + "</h3>" +
+      return intro + '<h3 class="section-title">' + esc(heading) + "</h3>" +
         '<div class="empty-note">New items are being added to this catalogue.<br />Contact us and tell us what you need.</div>';
     }
-    return '<h3 class="section-title">' + esc(heading) + "</h3>" +
-      '<p class="section-sub">Choose an item below and ask us about it — we will explain everything and give you a clear price.</p>' +
+    return intro + '<h3 class="section-title">' + esc(heading) + "</h3>" +
+      '<p class="section-sub">Tap <b>More</b> on any ' + (isModelBank ? "model" : "item") +
+        " to see the big image, video and full description.</p>" +
       '<div class="catalog-tools">' +
         '<input type="search" id="catSearch" placeholder="Search this catalogue…" aria-label="Search catalogue" />' +
         '<span class="catalog-count" id="catCount">' + items.length + (items.length === 1 ? " item" : " items") + "</span>" +
@@ -1689,7 +1745,7 @@
       "</div>" +
       '<div class="empty-note" id="catNone" style="display:none;margin-top:1rem">No item matches your search. Try another word, or contact us — we may have exactly what you need.</div>';
   }
-  function bindCatalogue(svc){
+  function bindCatalogue(svc, svcIndex){
     var search = $("catSearch");
     if (search) {
       search.addEventListener("input", function(){
@@ -1703,13 +1759,86 @@
         $("catNone").style.display = shown ? "none" : "";
       });
     }
-    pageContent.querySelectorAll("[data-ask-item]").forEach(function(b){
+    pageContent.querySelectorAll("[data-more-item]").forEach(function(b){
       b.addEventListener("click", function(){
-        openContact({ service:svc.title,
-          message:"Hello, I am interested in: " + b.getAttribute("data-ask-item") +
-                  " (" + svc.title + "). Please send me details." });
+        openCatalogueItem(svcIndex, Number(b.getAttribute("data-more-item")));
       });
     });
+  }
+  /* Optional detail video: Vimeo or direct MP4/WebM only (no YouTube).
+     Empty or unrecognised link = no video shown. */
+  function detailVideoHtml(item){
+    var v = String(item.video || "").trim();
+    if (!v) return "";
+    var url;
+    try { url = new URL(v); } catch (e) { return ""; }
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    var host = url.hostname.toLowerCase();
+    if (host === "vimeo.com" || host === "www.vimeo.com" || host === "player.vimeo.com") {
+      var m = url.pathname.match(/(\d{5,})/);
+      if (!m) return "";
+      return '<div class="detail-video"><iframe src="https://player.vimeo.com/video/' + m[1] +
+        '" title="' + escAttr(item.name || "Model") + ' video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    }
+    if (/\.(mp4|webm|mov)$/i.test(url.pathname)) {
+      return '<div class="detail-video"><video controls playsinline preload="metadata" src="' +
+        escAttr(url.href) + '"></video></div>';
+    }
+    return "";
+  }
+  /* More page: big image, optional video, name, short headline,
+     full description, category/use, WhatsApp / Order / Back. */
+  function openCatalogueItem(svcIndex, itemIndex){
+    var svc = SERVICES[svcIndex];
+    var item = svc && (svc.catalogue || [])[itemIndex];
+    if (!item) return openService(svcIndex);
+    state.currentPage = { type:"catalogueItem", serviceIndex:svcIndex, itemIndex:itemIndex };
+    var isModelBank = svcIndex === 5;
+    var initial = (item.name || svc.catLabel || "G").trim().charAt(0).toUpperCase() || "G";
+    var useText = item.category || svc.catLabel || "";
+    var wa = whatsappHref(CONTACT.whatsapp,
+      "Hello " + state.company + ", I am interested in: " + (item.name || "") +
+      (item.headline ? " — " + item.headline : "") + " (" + svc.title + "). Please send me details.");
+    openPage(
+      '<div class="page-body wide">' +
+        '<button class="btn detail-back" type="button" data-detail-back>← Back to ' + esc(svc.title) + " Catalogue</button>" +
+        '<div class="detail-hero" style="background:' + MODEL_GRADS[itemIndex % MODEL_GRADS.length] + '">' +
+          (item.img ? '<img src="' + escAttr(item.img) + '" alt="' + escAttr(item.name || svc.catLabel) + ' photo" />'
+                    : '<span class="initial" aria-hidden="true">' + esc(initial) + "</span>") +
+        "</div>" +
+        '<div class="detail-head">' +
+          (useText ? '<span class="use-chip">' + esc(useText) + "</span>" : "") +
+          '<h2 id="pageTitle">' + esc(item.name || svc.catLabel) + "</h2>" +
+          (item.headline ? '<p class="detail-short">' + esc(item.headline) + "</p>" : "") +
+        "</div>" +
+        detailVideoHtml(item) +
+        '<div class="article detail-desc">' +
+          (item.desc ? articleHtml(item.desc)
+                     : "<p>Contact us about this " + (isModelBank ? "model" : "item") +
+                       " and we will explain everything and give you a clear price.</p>") +
+        "</div>" +
+        (item.category
+          ? '<div class="detail-use"><b>Good for</b><span>' + esc(item.category) +
+            " — sales, marketing, advertisements and social media promotions.</span></div>"
+          : "") +
+        '<div class="page-actions">' +
+          (wa ? '<a class="btn gold" href="' + escAttr(wa) + '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>' : "") +
+          '<button class="btn primary" type="button" data-detail-order>' +
+            (isModelBank ? "Order This Model" : "Order / Ask About This") + "</button>" +
+          '<button class="btn" type="button" data-detail-back>← Back</button>' +
+        "</div>" +
+        otherServicesHtml(svcIndex) +
+      "</div>"
+    );
+    pageContent.querySelectorAll("[data-detail-back]").forEach(function(b){
+      b.addEventListener("click", function(){ openService(svcIndex); });
+    });
+    pageContent.querySelector("[data-detail-order]").addEventListener("click", function(){
+      openContact({ service:svc.title,
+        message:"Hello, I am interested in: " + (item.name || "") +
+          (item.headline ? " — " + item.headline : "") + " (" + svc.title + "). Please send me details." });
+    });
+    bindPageActions();
   }
 
   function openService(i){
@@ -1720,14 +1849,14 @@
       heroHtml("Service 0" + (i + 1) + " — " + state.company, svc.title, svc.short, img, svc.grad, svc.icon) +
       '<div class="page-body wide">' +
         '<div class="article">' + articleHtml(svc.article || svc.desc) + "</div>" +
-        catalogueHtml(svc) +
+        catalogueHtml(svc, i) +
         featuresHtml(svc) +
         contactActionsHtml() +
         otherServicesHtml(i) +
       "</div>"
     );
     bindPageActions();
-    bindCatalogue(svc);
+    bindCatalogue(svc, i);
   }
 
   function openGallery(){
@@ -1887,6 +2016,7 @@
     var cur = state.currentPage;
     if (!cur || !state.modalOpen) return;
     if (cur.type === "service") openService(cur.index);
+    else if (cur.type === "catalogueItem") openCatalogueItem(cur.serviceIndex, cur.itemIndex);
     else if (cur.type === "gallery") openGallery();
     else if (cur.type === "photo") openPhoto(cur.index);
     else if (cur.type === "contact") openContact(cur.prefill);
@@ -2356,8 +2486,9 @@
       '<div class="field"><label>Features list — one per line: Title | small description</label>' +
         '<textarea data-f="features" rows="5"></textarea></div>' +
       '<h3 style="margin:1.1rem 0 .4rem">Catalogue Items</h3>' +
-      '<p class="hint-text">These items show as cards on the ' + esc(svc.title) +
-        ' page, like the AI Model Bank catalogue. Add photo, name and description for each item.</p>' +
+      '<p class="hint-text">Cards on the ' + esc(svc.title) +
+        ' page show ONLY image + headline (name + short words) + More button. ' +
+        'Clicking More opens a detail page with the big image, video and full description.</p>' +
       '<div data-catalogue></div>' +
       '<button class="add-btn" type="button" data-add-item>＋ Add Catalogue Item</button>' +
       '<div style="height:.7rem"></div>' +
@@ -2406,8 +2537,9 @@
     });
     renderAdminCatalogue(i, wrap.querySelector("[data-catalogue]"));
     wrap.querySelector("[data-add-item]").addEventListener("click", function(){
-      svc.catalogue.push({ name:"New " + (svc.catLabel || "Item"), img:"",
-        desc:"Write what this item is and how it helps the customer, in simple words." });
+      svc.catalogue.push({ name:"New " + (svc.catLabel || "Item"), headline:"Short words for the card",
+        category:"", video:"", img:"",
+        desc:"Write what this item is and how it helps the customer, in simple words.\n\nLeave one empty line to start a new paragraph. This description shows only on the More detail page." });
       renderAdminCatalogue(i, wrap.querySelector("[data-catalogue]"));
       var items = wrap.querySelectorAll("[data-catalogue] .admin-item");
       var last = items[items.length - 1];
@@ -2440,21 +2572,39 @@
           '<button class="mini-btn" type="button" data-up aria-label="Move item up">↑</button>' +
           '<button class="mini-btn" type="button" data-down aria-label="Move item down">↓</button>' +
           '<button class="mini-btn danger" type="button" data-delete>Delete</button></div>' +
-        '<div class="field"><label>Item photo</label>' +
+        '<div class="field"><label>Image (card + big image on More page)</label>' +
           uploadRowHtml("catFile" + svcIndex + "_" + i, "wide", !!item.img, item.img) + "</div>" +
-        '<div class="field"><label>Item name</label><input type="text" data-f="name" /></div>' +
-        '<div class="field" style="margin-bottom:0"><label>Item description</label>' +
-          '<textarea data-f="desc" rows="4"></textarea></div>';
+        '<div class="field"><label>' + (svcIndex === 5 ? "Model name" : "Item name") +
+          '</label><input type="text" data-f="name" placeholder="e.g. Nethmi" /></div>' +
+        '<div class="field"><label>Short headline — short words shown on the card with the name</label>' +
+          '<input type="text" data-f="headline" placeholder="e.g. Brand Ambassador for Jewellery" /></div>' +
+        '<div class="field"><label>Category / use</label>' +
+          '<input type="text" data-f="category" placeholder="e.g. Jewellery, Fashion, Hotel, Real Estate" /></div>' +
+        '<div class="field"><label>Video link (optional) — Vimeo or MP4 only, no YouTube</label>' +
+          '<input type="text" data-f="video" placeholder="https://vimeo.com/… or https://…/video.mp4 — empty = no video" /></div>' +
+        '<div class="field" style="margin-bottom:0"><label>Description — shown on the More detail page only</label>' +
+          '<textarea data-f="desc" rows="5"></textarea></div>' +
+        '<p class="hint-text" style="margin:.5rem 0 0">Card shows only image + headline + More. ' +
+          'Leave one empty line in the description to start a new paragraph.</p>';
       box.appendChild(el);
       el.querySelector("[data-head]").textContent = (i + 1) + ". " + (item.name || svc.catLabel);
       var nameInput = el.querySelector('[data-f="name"]');
+      var headlineInput = el.querySelector('[data-f="headline"]');
+      var categoryInput = el.querySelector('[data-f="category"]');
+      var videoInput = el.querySelector('[data-f="video"]');
       var descInput = el.querySelector('[data-f="desc"]');
       nameInput.value = item.name || "";
+      headlineInput.value = item.headline || "";
+      categoryInput.value = item.category || "";
+      videoInput.value = item.video || "";
       descInput.value = item.desc || "";
       nameInput.addEventListener("input", function(){
         item.name = nameInput.value;
         el.querySelector("[data-head]").textContent = (i + 1) + ". " + (item.name || svc.catLabel);
       });
+      headlineInput.addEventListener("input", function(){ item.headline = headlineInput.value; });
+      categoryInput.addEventListener("input", function(){ item.category = categoryInput.value; });
+      videoInput.addEventListener("input", function(){ item.video = videoInput.value.trim(); });
       descInput.addEventListener("input", function(){ item.desc = descInput.value; });
       bindUpload(el, "catFile" + svcIndex + "_" + i, 1000, function(src){
         item.img = src;
@@ -2695,8 +2845,12 @@
           if (typeof saved[k] === "string") SERVICES[i][k] = saved[k];
         });
         if (Array.isArray(saved.features)) SERVICES[i].features = saved.features;
-        if (Array.isArray(saved.catalogue)) SERVICES[i].catalogue = saved.catalogue;
+        if (Array.isArray(saved.catalogue)) SERVICES[i].catalogue = normalizeCatalogue(saved.catalogue);
       });
+    }
+    if (Array.isArray(data.models) &&
+        !(data.services && data.services[5] && Array.isArray(data.services[5].catalogue))) {
+      SERVICES[5].catalogue = normalizeCatalogue(data.models);
     }
     if (Array.isArray(data.gallery)) GALLERY = data.gallery;
     if (data.contact) {
