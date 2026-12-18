@@ -21,7 +21,7 @@
     --gold-soft:rgba(242,176,78,.6);
     --glass:rgba(8,20,38,.78);
     --line:rgba(110,190,255,.35);
-    --strip-duration:60s;
+    --strip-duration:240s;
     --globe-duration:70s;
   }
   *{box-sizing:border-box}
@@ -298,12 +298,13 @@
     display:flex;align-items:flex-end;gap:1.4rem;flex-wrap:wrap;
   }
   .footer-bottom small{display:block;color:rgba(255,255,255,.55);font-size:.76rem;line-height:1.7}
-  .socials{margin-left:auto;display:flex;gap:.55rem}
-  .socials button{
+  .socials{margin-left:auto;display:flex;gap:.55rem;flex-wrap:wrap}
+  .socials a{
     width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
-    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;
   }
-  .socials button:hover{border-color:var(--gold);color:var(--gold)}
+  .socials a[hidden]{display:none}
+  .socials a:hover{border-color:var(--gold);color:var(--gold)}
   .socials svg{width:18px;height:18px;fill:currentColor}
 
   /* ---------- Normal page modal (service / gallery / contact) ---------- */
@@ -359,24 +360,38 @@
     border:1px solid #c9d6e6;border-radius:12px;padding:.7rem .85rem;font-family:inherit;font-size:.95rem;background:#fff;color:#0b1626;
   }
 
-  /* ---------- Admin drawer ---------- */
+  /* ---------- Admin: full-page editing (public site unchanged) ---------- */
   .admin{
-    position:fixed;z-index:96;top:0;right:0;bottom:0;width:min(430px,100vw);
-    background:#050d1a;color:#fff;border-left:1px solid var(--line);
+    position:fixed;z-index:96;inset:0;width:100%;height:100dvh;
+    background:#050d1a;color:#fff;
     display:none;overflow:auto;overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-    box-shadow:-30px 0 80px rgba(0,0,0,.7);
   }
   .admin.open{display:block;animation:admin-in .3s ease}
-  @keyframes admin-in{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+  @keyframes admin-in{from{opacity:.4}to{opacity:1}}
   .admin-head{
-    position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;
-    padding:1rem 1.2rem;background:rgba(5,13,26,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(110,190,255,.22);
+    position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding:1rem clamp(1rem,3vw,2.5rem);background:rgba(5,13,26,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(110,190,255,.22);
   }
   .admin-head h2{margin:0;font-family:"Cinzel",serif;font-size:1.05rem;letter-spacing:.14em}
   .admin-head span{display:block;font-family:"Poppins",sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:.15rem}
+  .admin-head .admin-full-note{font-size:.8rem;color:rgba(255,255,255,.65);letter-spacing:.02em;text-transform:none;font-family:"Poppins",sans-serif}
   .icon-btn{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:1rem}
-  .admin-body{padding:1.1rem 1.2rem 2.2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .admin-body{width:min(1680px,100%);margin:0 auto;padding:1.4rem clamp(1rem,3vw,2.5rem) 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(560px,100%),1fr));gap:1.4rem;align-items:start}
+  .admin section.wide{grid-column:1/-1}
+  .admin-fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 1rem}
+  #adminServices,#adminGallery,#adminBranches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(500px,100%),1fr));gap:1rem;align-items:start}
+  #adminBranches{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+  #adminServices details,#adminGallery .admin-item,#adminBranches .admin-item{margin-bottom:0}
+  .speed-scale{display:flex;justify-content:space-between;gap:1rem;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.6);margin-top:.25rem}
+  .speed-readout{margin:.55rem 0 0;font-size:.9rem;font-weight:600;color:var(--gold)}
+  .speed-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+  .speed-presets button{border:1px solid rgba(255,255,255,.32);background:none;color:#fff;border-radius:999px;padding:.55rem .95rem;font-size:.82rem;font-weight:600;min-height:44px}
+  .speed-presets button:hover,.speed-presets button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:rgba(242,176,78,.10)}
+  .strip-preview{overflow:hidden;background:#000;border:1px solid rgba(110,190,255,.35);border-radius:12px;padding:.55rem 0;white-space:nowrap;margin-top:.9rem}
+  .strip-preview-track{display:inline-flex;will-change:transform;animation:strip-move var(--strip-duration) linear infinite}
+  .strip-preview.reverse .strip-preview-track{animation-direction:reverse}
+  .strip-preview .strip-item{font-size:.72rem}
   .admin section{border:1px solid rgba(110,190,255,.20);border-radius:16px;padding:1rem;background:rgba(255,255,255,.025);min-width:0}
   .admin h3{margin:0 0 .85rem;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)}
   .field{display:grid;gap:.38rem;margin-bottom:.85rem}
@@ -520,6 +535,22 @@
   .contact-card small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7a8ca3}
   .contact-card b{display:block;margin-top:.22rem;font-size:.98rem;line-height:1.45;word-break:break-word}
   .contact-form select{border:1px solid #c9d6e6;border-radius:12px;padding:.7rem .85rem;font-family:inherit;font-size:.95rem;background:#fff;color:#0b1626;min-height:46px}
+  .follow-us{margin-top:1.4rem}
+  .follow-us h3{margin:0 0 .7rem;font-family:"Cinzel",serif;font-size:1.05rem;letter-spacing:.06em;color:#0b1626}
+  .follow-links{display:flex;flex-wrap:wrap;gap:.55rem}
+  .follow-links a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1rem;border:1px solid #c9d6e6;border-radius:999px;background:#fff;color:#0b1626;text-decoration:none;font-weight:600;font-size:.88rem}
+  .follow-links a:hover{border-color:var(--gold);background:#fff8ec}
+  .follow-links a svg{width:19px;height:19px;fill:currentColor;flex:none}
+  .follow-links a{gap:.5rem}
+  .branches{margin-top:2.2rem}
+  .branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1rem}
+  .branch-card{background:#fff;border:1px solid #e2e9f2;border-radius:18px;padding:1.15rem 1.2rem;box-shadow:0 10px 28px rgba(11,32,60,.06)}
+  .branch-card .branch-pin{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#071426;color:var(--gold);margin-bottom:.8rem}
+  .branch-card .branch-pin svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .branch-card h4{margin:0 0 .45rem;font-size:1.08rem;line-height:1.35}
+  .branch-card p{margin:0 0 .55rem;color:#5a6d84;font-size:.92rem;line-height:1.65;white-space:pre-line;word-break:break-word}
+  .branch-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}
+  .branch-actions .btn{padding:.55rem 1rem;font-size:.85rem}
   .form-btns{display:flex;gap:.65rem;flex-wrap:wrap}
 
   /* Admin: collapsible editors + catalogue/gallery managers */
@@ -576,7 +607,7 @@
     .card-body b{font-size:.8rem}
     .footer-grid{grid-template-columns:1fr}
     .socials{margin-left:0}
-    .socials button{width:44px;height:44px}
+    .socials a{width:44px;height:44px}
     .footer-col button,.footer-col a{min-height:44px}
     .page-modal{inset:8px;border-radius:18px}
     .page-top{flex-wrap:wrap;gap:.55rem;padding:.7rem .85rem}
@@ -590,8 +621,9 @@
     .catalog-tools input[type="search"]{flex-basis:100%}
     .row2{grid-template-columns:1fr}
     .upload-row{flex-wrap:wrap}
-    .admin{width:100vw;border-left:0}
-    .admin-body{padding:1rem .85rem 2.2rem}
+    .admin{width:100vw}
+    .admin-body{grid-template-columns:minmax(0,1fr);padding:1rem .85rem 2.6rem;gap:1rem}
+    .admin-head .admin-full-note{display:none}
     .admin section{padding:.9rem .8rem}
     .admin-head{padding:.85rem .9rem;gap:.6rem}
     .admin-head h2{font-size:.95rem}
@@ -604,7 +636,7 @@
     .pause-btn{min-height:44px}
   }
   @media (prefers-reduced-motion:reduce){
-    .strip-track,.globe-texture,.meridian,.ring,.star{animation:none!important}
+    .strip-track,.strip-preview-track,.globe-texture,.meridian,.ring,.star{animation:none!important}
   }
 </style>
 </head>
@@ -731,12 +763,14 @@
       <small id="copyright">© 2026 GEMZ Ai Studio. All Rights Reserved.</small>
       <small>powered by GEMZ Ai Studio</small>
     </div>
-    <div class="socials" aria-label="Social links">
-      <button type="button" data-social="X" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.5 3h6.9l4.7 5.7L17.7 3Zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19Z"/></svg></button>
-      <button type="button" data-social="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></button>
-      <button type="button" data-social="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.1V1.8h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.4V6.6c-.4 0-.8-.1-1.1-.3Z"/></svg></button>
-      <button type="button" data-social="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></button>
-      <button type="button" data-social="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></button>
+    <div class="socials" id="footerSocials" aria-label="Social links">
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="facebook" aria-label="Facebook" title="Facebook" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="instagram" aria-label="Instagram" title="Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="youtube" aria-label="YouTube" title="YouTube" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="tiktok" aria-label="TikTok" title="TikTok" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.1V1.8h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.4V6.6c-.4 0-.8-.1-1.1-.3Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="x" aria-label="X" title="X" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.5 3h6.9l4.7 5.7L17.7 3Zm-1.2 16h1.9L7.1 4.9H5.1L16.5 19Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="linkedin" aria-label="LinkedIn" title="LinkedIn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+      <a href="#" target="_blank" rel="noopener noreferrer" data-social-key="telegram" aria-label="Telegram" title="Telegram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.8 19.3c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.19L6.67 12.1 1.86 10.6c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.02 2.8Z"/></svg></a>
     </div>
   </div>
 </footer>
@@ -765,6 +799,7 @@
     <div>
       <h2>Admin</h2>
       <span>Owner only — website settings</span>
+      <span class="admin-full-note">Full-page editing — easy to edit and look. Public website stays the same.</span>
     </div>
     <button class="admin-lock-btn" id="adminLockBtn" type="button">🔒 Lock</button>
     <button class="icon-btn" id="adminClose" aria-label="Close admin">✕</button>
@@ -870,8 +905,22 @@
         </div>
       </div>
       <div class="field">
-        <label for="stripSpeed">Strip speed (right = slower)</label>
-        <input type="range" id="stripSpeed" min="20" max="120" value="60" />
+        <label for="stripSpeed">Running strip speed — move right for very very slow</label>
+        <input type="range" id="stripSpeed" min="20" max="600" step="5" value="240" aria-describedby="stripSpeedLabel" />
+        <div class="speed-scale" aria-hidden="true"><span>← Faster</span><span>Slow</span><span>Very slow</span><span>Very very slow →</span></div>
+        <p class="speed-readout" id="stripSpeedLabel" role="status">Very slow — 240 seconds for one full strip round.</p>
+        <div class="speed-presets" aria-label="Strip speed choices">
+          <button type="button" data-strip-preset="30" aria-pressed="false">Fast</button>
+          <button type="button" data-strip-preset="60" aria-pressed="false">Normal</button>
+          <button type="button" data-strip-preset="120" aria-pressed="false">Slow</button>
+          <button type="button" data-strip-preset="240" aria-pressed="true">Very slow</button>
+          <button type="button" data-strip-preset="420" aria-pressed="false">Very very slow</button>
+          <button type="button" data-strip-preset="600" aria-pressed="false">Slowest (10 min)</button>
+        </div>
+        <p class="admin-note" style="margin-top:.8rem">Live preview below — this is the real speed visitors will see. Choose the speed here, then click <b>Save to Cloud</b> at the top. No need to edit index.html again for strip speed.</p>
+        <div class="strip-preview" id="stripPreview" aria-label="Running strip live preview">
+          <div class="strip-preview-track" id="stripPreviewTrack"></div>
+        </div>
       </div>
     </section>
 
@@ -887,7 +936,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="wide">
       <h3>Service Pages — Image &amp; Article</h3>
       <p class="admin-note" style="margin-bottom:.9rem">Open a service below: change its name, upload the turning-card image and the big page image, write the article that explains the service, and manage its catalogue items (photo, name, description).</p>
       <div id="adminServices"></div>
@@ -898,7 +947,7 @@
       <p class="admin-note">Every service page has its own catalogue — like the AI Model Bank. Open a service in <b>Service Pages</b> above to add, edit or delete its catalogue items: photo, name and description for each item.</p>
     </section>
 
-    <section>
+    <section class="wide">
       <h3>Image Gallery</h3>
       <p class="admin-note" style="margin-bottom:.9rem">Upload gallery photos (you can choose many at once), write a caption for each, or delete photos.</p>
       <label class="upload-btn" for="galleryFiles" style="margin-bottom:.9rem">⬆ Upload gallery images</label>
@@ -914,7 +963,7 @@
         <input type="text" id="contactPhone" placeholder="e.g. +94 77 123 4567" />
       </div>
       <div class="field">
-        <label for="contactWhatsapp">WhatsApp number</label>
+        <label for="contactWhatsapp">WhatsApp phone number only (website makes the click link)</label>
         <input type="text" id="contactWhatsapp" placeholder="e.g. +94 77 123 4567" />
       </div>
       <div class="field">
@@ -930,6 +979,50 @@
         <input type="text" id="contactMap" placeholder="Paste map link, or leave empty" />
       </div>
       <button class="btn ghost" type="button" id="previewContact">Preview Contact Page</button>
+    </section>
+
+    <section>
+      <h3>Social Media Links</h3>
+      <p class="admin-note" style="margin-bottom:.9rem">Paste your full social media links here, for example <b>https://facebook.com/yourpage</b>. Leave a box empty to hide that icon. Then scroll to the top and click <b>Save to Cloud</b> — the footer icons and Contact page icons will open your pages in a new tab.</p>
+      <div class="admin-fields-grid">
+      <div class="field">
+        <label for="socialFacebook">Facebook link</label>
+        <input type="text" id="socialFacebook" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://facebook.com/yourpage" />
+      </div>
+      <div class="field">
+        <label for="socialInstagram">Instagram link</label>
+        <input type="text" id="socialInstagram" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/yourpage" />
+      </div>
+      <div class="field">
+        <label for="socialYoutube">YouTube link</label>
+        <input type="text" id="socialYoutube" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://youtube.com/@yourchannel" />
+      </div>
+      <div class="field">
+        <label for="socialTiktok">TikTok link</label>
+        <input type="text" id="socialTiktok" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://tiktok.com/@yourpage" />
+      </div>
+      <div class="field">
+        <label for="socialX">X link</label>
+        <input type="text" id="socialX" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://x.com/yourpage" />
+      </div>
+      <div class="field">
+        <label for="socialLinkedin">LinkedIn link</label>
+        <input type="text" id="socialLinkedin" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://linkedin.com/company/yourpage" />
+      </div>
+      <div class="field">
+        <label for="socialTelegram">Telegram link</label>
+        <input type="text" id="socialTelegram" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://t.me/yourpage" />
+      </div>
+      </div>
+      <button class="btn ghost" type="button" id="previewSocialContact">Preview Contact Page</button>
+    </section>
+
+    <section class="wide">
+      <h3>Working Countries / Branches</h3>
+      <p class="admin-note" style="margin-bottom:.9rem">Add each branch details below — <b>Sri Lanka, Bangkok and Australia</b>. For every branch you can change the branch / country name, address, phone number and WhatsApp phone number only (example +94 77 123 4567) — the website automatically makes the WhatsApp click link from the number. Do not paste a WhatsApp link. Then click <b>Save to Cloud</b> at the top — branch cards with Call and WhatsApp buttons will show on the Contact page.</p>
+      <div id="adminBranches"></div>
+      <div style="height:.8rem"></div>
+      <button class="btn ghost" type="button" id="previewBranches">Preview Contact Page</button>
     </section>
 
     <section>
@@ -1142,6 +1235,44 @@
   /* Contact details (editable in Admin) */
   var CONTACT = { phone:"", whatsapp:"", email:"infogemzlk@gmail.com", address:"", map:"" };
 
+  /* Social media links (editable in Admin -> Social Media Links).
+     Empty = that footer icon stays hidden. Old cloud settings saved
+     before this section existed simply have no social fields, so
+     these empty defaults keep loading safely. */
+  var SOCIAL = { facebook:"", instagram:"", youtube:"", tiktok:"", x:"", linkedin:"", telegram:"" };
+  var SOCIAL_FIELDS = [
+    ["facebook", "Facebook", "socialFacebook"],
+    ["instagram", "Instagram", "socialInstagram"],
+    ["youtube", "YouTube", "socialYoutube"],
+    ["tiktok", "TikTok", "socialTiktok"],
+    ["x", "X", "socialX"],
+    ["linkedin", "LinkedIn", "socialLinkedin"],
+    ["telegram", "Telegram", "socialTelegram"]
+  ];
+  function mergeSocial(src){
+    if (!src || typeof src !== "object") return;
+    for (var sk in SOCIAL) if (typeof src[sk] === "string") SOCIAL[sk] = src[sk];
+  }
+
+  /* Working countries / branches (editable in Admin).
+     Old cloud settings have no branch fields, so these three
+     named branches load safely with empty details. */
+  var BRANCHES = [
+    { name:"Sri Lanka", address:"", phone:"", whatsapp:"" },
+    { name:"Bangkok", address:"", phone:"", whatsapp:"" },
+    { name:"Australia", address:"", phone:"", whatsapp:"" }
+  ];
+  function mergeBranches(src){
+    if (!Array.isArray(src)) return;
+    src.slice(0, BRANCHES.length).forEach(function(saved, i){
+      if (!saved || typeof saved !== "object") return;
+      ["name","address","phone","whatsapp"].forEach(function(k){
+        if (typeof saved[k] === "string" && saved[k].trim() !== "") BRANCHES[i][k] = saved[k];
+        else if (typeof saved[k] === "string" && k !== "name") BRANCHES[i][k] = saved[k];
+      });
+    });
+  }
+
   /* Saved data inside a downloaded index.html */
   var SAVED = {};
   try { SAVED = JSON.parse(document.getElementById("gemz-data").textContent || "{}"); } catch (e) { SAVED = {}; }
@@ -1161,6 +1292,10 @@
   }
   if (Array.isArray(SAVED.gallery)) GALLERY = SAVED.gallery;
   if (SAVED.contact) { for (var ck in CONTACT) if (typeof SAVED.contact[ck] === "string") CONTACT[ck] = SAVED.contact[ck]; }
+  mergeSocial(SAVED.social);
+  if (SAVED.contact) mergeSocial(SAVED.contact.social);
+  mergeBranches(SAVED.branches);
+  if (SAVED.contact) mergeBranches(SAVED.contact.branches);
 
 
   var $ = function(id){ return document.getElementById(id); };
@@ -1277,8 +1412,47 @@
     var text = $("stripInput").value.trim() || "GEMZ Ai Studio";
     fillStrip($("stripTrack1"), text);
     fillStrip($("stripTrack2"), text);
+    var previewTrack = $("stripPreviewTrack");
+    if (previewTrack) fillStrip(previewTrack, text);
     $("strip1").classList.toggle("reverse", $("strip1Dir").value === "ltr");
     $("strip2").classList.toggle("reverse", $("strip2Dir").value === "ltr");
+    var preview = $("stripPreview");
+    if (preview) preview.classList.toggle("reverse", $("strip1Dir").value === "ltr");
+  }
+  /* Strip speed: slider value = seconds for one full round.
+     Bigger number = slower. Range goes to 600s (10 minutes). */
+  function stripSpeedName(sec){
+    if (sec <= 35) return "Fast";
+    if (sec <= 75) return "Normal";
+    if (sec <= 150) return "Slow";
+    if (sec <= 300) return "Very slow";
+    return "Very very slow";
+  }
+  function applyStripSpeed(value){
+    var sec = Math.round(Number(value) || 240);
+    sec = Math.max(20, Math.min(600, sec));
+    var slider = $("stripSpeed");
+    if (slider) slider.value = String(sec);
+    document.documentElement.style.setProperty("--strip-duration", sec + "s");
+    var label = $("stripSpeedLabel");
+    if (label) {
+      var mins = sec >= 120 ? " (about " + (Math.round(sec / 6) / 10) + " minutes)" : "";
+      label.textContent = stripSpeedName(sec) + " — " + sec +
+        " seconds for one full strip round" + mins + ".";
+    }
+    document.querySelectorAll("[data-strip-preset]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-strip-preset")) === sec));
+    });
+    return sec;
+  }
+  /* Old settings (before the very-slow range) topped out at 120s and
+     still felt fast, so an old saved speed is made 3x slower once.
+     New saves carry stripSpeedVersion 2 and are used exactly. */
+  function effectiveStripSpeed(set){
+    var raw = Number(set && set.stripSpeed);
+    if (!raw) return 240;
+    if (!set.stripSpeedVersion || Number(set.stripSpeedVersion) < 2) raw = raw * 3;
+    return Math.max(20, Math.min(600, Math.round(raw)));
   }
 
   /* Menus */
@@ -1390,6 +1564,87 @@
   function waLink(text){
     var d = digits(CONTACT.whatsapp || CONTACT.phone);
     return d ? "https://wa.me/" + d + (text ? "?text=" + encodeURIComponent(text) : "") : "";
+  }
+  function socialUrl(key){
+    var v = String(SOCIAL[key] || "").trim();
+    if (!v) return "";
+    if (v.charAt(0) === "@") {
+      var handle = v.slice(1).replace(/\s+/g, "");
+      var bases = { telegram:"https://t.me/", x:"https://x.com/",
+                    instagram:"https://instagram.com/", tiktok:"https://tiktok.com/@" };
+      if (!handle || !bases[key]) return "";
+      v = bases[key] + handle;
+    } else if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) {
+      v = "https://" + v.replace(/^\/+/, "");
+    }
+    try {
+      var u = new URL(v);
+      return (u.protocol === "http:" || u.protocol === "https:") ? u.href : "";
+    } catch (e) { return ""; }
+  }
+  function renderSocials(){
+    document.querySelectorAll("[data-social-key]").forEach(function(a){
+      var href = socialUrl(a.getAttribute("data-social-key"));
+      if (href) { a.href = href; a.hidden = false; }
+      else { a.removeAttribute("href"); a.hidden = true; }
+    });
+  }
+  function followUsHtml(){
+    var links = SOCIAL_FIELDS.map(function(f){
+      var href = socialUrl(f[0]);
+      if (!href) return "";
+      var footerIcon = document.querySelector('[data-social-key="' + f[0] + '"]');
+      var icon = footerIcon ? footerIcon.innerHTML : "";
+      return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        f[1] + '" title="' + f[1] + '">' + icon + "<span>" + f[1] + "</span></a>";
+    }).join("");
+    return links
+      ? '<div class="follow-us"><h3>Follow Us — Social Media</h3><div class="follow-links">' + links + "</div></div>"
+      : "";
+  }
+  function phoneHref(value){
+    var d = digits(value);
+    if (!d) return "";
+    return "tel:" + (String(value).trim().charAt(0) === "+" ? "+" : "") + d;
+  }
+  /* WhatsApp fields hold a phone number only; the wa.me click link is made automatically. */
+  function whatsappHref(value, text){
+    var v = String(value || "").trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) {
+      try {
+        var u = new URL(v);
+        if (/(^|\.)wa\.me$/i.test(u.hostname) || /whatsapp\.com$/i.test(u.hostname)) return u.href;
+      } catch (e) {}
+      return "";
+    }
+    var d = digits(v);
+    return d ? "https://wa.me/" + d + (text ? "?text=" + encodeURIComponent(text) : "") : "";
+  }
+  function branchesHtml(){
+    var cards = BRANCHES.map(function(branch){
+      var wa = whatsappHref(branch.whatsapp,
+        "Hello " + state.company + " " + (branch.name || "") + " branch, I need details about your services.");
+      var tel = phoneHref(branch.phone);
+      var actions =
+        (tel ? '<a class="btn" href="' + esc(tel) + '">📞 Call ' + esc(branch.phone) + "</a>" : "") +
+        (wa ? '<a class="btn gold" href="' + esc(wa) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' : "");
+      return '<article class="branch-card">' +
+        '<span class="branch-pin" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+          '<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>' +
+        "<h4>" + esc(branch.name || "Branch") + "</h4>" +
+        (branch.address ? "<p>" + esc(branch.address) + "</p>" : "") +
+        (branch.phone ? "<p><b>Phone:</b> " + esc(branch.phone) + "</p>" : "") +
+        (branch.whatsapp && !/^https?:/i.test(branch.whatsapp)
+          ? "<p><b>WhatsApp:</b> " + esc(branch.whatsapp) + "</p>" : "") +
+        (!branch.address && !branch.phone && !branch.whatsapp
+          ? "<p>Message us and we will connect you with this branch.</p>" : "") +
+        (actions ? '<div class="branch-actions">' + actions + "</div>" : "") +
+        "</article>";
+    }).join("");
+    return '<div class="branches"><h3 class="section-title">Our Working Countries &amp; Branches</h3>' +
+      '<p class="section-sub">Sri Lanka, Bangkok and Australia — contact the branch nearest you by phone or WhatsApp.</p>' +
+      '<div class="branch-grid">' + cards + "</div></div>";
   }
   function mapLink(){
     if (CONTACT.map) return CONTACT.map;
@@ -1536,12 +1791,12 @@
         : '<div class="contact-card">' + inner + "</div>";
     }
     var cards =
-      card('<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
-           "Call Us", CONTACT.phone, CONTACT.phone ? "tel:" + digits(CONTACT.phone) : "") +
-      card('<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 3 1.5c-.3 1.7-1.5 2.5-3.2 2.3C10.5 16.7 7.3 13.5 6.7 8.2 6.5 6.5 7.3 5.3 9 5l1.5 3L9 9.5Z"/>',
-           "WhatsApp", CONTACT.whatsapp, wa) +
       card('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
            "Email", CONTACT.email, CONTACT.email ? "mailto:" + CONTACT.email : "") +
+      card('<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+           "Phone Number — Call Us", CONTACT.phone, CONTACT.phone ? phoneHref(CONTACT.phone) : "") +
+      card('<path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 3 1.5c-.3 1.7-1.5 2.5-3.2 2.3C10.5 16.7 7.3 13.5 6.7 8.2 6.5 6.5 7.3 5.3 9 5l1.5 3L9 9.5Z"/>',
+           "WhatsApp", CONTACT.whatsapp, wa) +
       card('<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
            "Visit Us", CONTACT.address, map);
     openPage(
@@ -1551,6 +1806,7 @@
         "<div>" +
           (cards ? '<div class="contact-cards">' + cards + "</div>"
                  : '<div class="article"><p>Email us at <a href="mailto:' + esc(CONTACT.email) + '"><b>' + esc(CONTACT.email) + "</b></a> and we will reply soon.</p></div>") +
+          followUsHtml() +
           (map ? '<div class="page-actions"><a class="btn gold" href="' + map + '" target="_blank" rel="noopener">📍 Open in Google Maps</a></div>' : "") +
         "</div>" +
         "<div>" +
@@ -1571,7 +1827,7 @@
             "</div>" +
           "</form>" +
         "</div>" +
-      "</div>" + otherServicesHtml(-1) + "</div>"
+      "</div>" + branchesHtml() + otherServicesHtml(-1) + "</div>"
     );
     function formText(){
       var f = new FormData($("contactForm"));
@@ -1665,11 +1921,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
   }
-  document.querySelectorAll("[data-social]").forEach(function(b){
-    b.addEventListener("click", function(){
-      toast(b.getAttribute("data-social") + " link will be added in Admin with the other pages.");
-    });
-  });
+  renderSocials();
 
   /* ---------- Owner Admin (separate, cloud login only) ----------
      No Admin link anywhere public. Owner opens Admin only by typing
@@ -2025,7 +2277,13 @@
   $("strip1Dir").addEventListener("change", applyStrip);
   $("strip2Dir").addEventListener("change", applyStrip);
   $("stripSpeed").addEventListener("input", function(e){
-    document.documentElement.style.setProperty("--strip-duration", e.target.value + "s");
+    applyStripSpeed(e.target.value);
+  });
+  document.querySelectorAll("[data-strip-preset]").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyStripSpeed(b.getAttribute("data-strip-preset"));
+      toast("Running strip: " + $("stripSpeedLabel").textContent + " Save to Cloud to publish.");
+    });
   });
   $("globeSpeed").addEventListener("input", function(e){
     document.documentElement.style.setProperty("--globe-duration", e.target.value + "s");
@@ -2292,6 +2550,56 @@
   });
   $("previewContact").addEventListener("click", function(){ closeAdmin(); openContact(); });
 
+  /* Social media links manager */
+  SOCIAL_FIELDS.forEach(function(f){
+    var input = $(f[2]);
+    if (!input) return;
+    input.value = SOCIAL[f[0]] || "";
+    input.addEventListener("input", function(){
+      SOCIAL[f[0]] = input.value.trim();
+      renderSocials();
+    });
+  });
+  $("previewSocialContact").addEventListener("click", function(){ closeAdmin(); openContact(); });
+
+  /* Working countries / branches manager */
+  function renderAdminBranches(){
+    var box = $("adminBranches");
+    if (!box) return;
+    box.innerHTML = "";
+    BRANCHES.forEach(function(branch, i){
+      var el = document.createElement("div");
+      el.className = "admin-item";
+      el.innerHTML =
+        '<div class="item-head"><b data-branch-head></b></div>' +
+        '<div class="field"><label for="branch' + i + 'Name">Branch / country name</label>' +
+          '<input type="text" id="branch' + i + 'Name" placeholder="e.g. Sri Lanka" /></div>' +
+        '<div class="field"><label for="branch' + i + 'Address">Branch address</label>' +
+          '<textarea id="branch' + i + 'Address" rows="3" placeholder="Office / shop address"></textarea></div>' +
+        '<div class="field"><label for="branch' + i + 'Phone">Branch phone number</label>' +
+          '<input type="text" id="branch' + i + 'Phone" inputmode="tel" placeholder="e.g. +94 77 123 4567" /></div>' +
+        '<div class="field" style="margin-bottom:0"><label for="branch' + i + 'Whatsapp">Branch WhatsApp phone number only</label>' +
+          '<input type="text" id="branch' + i + 'Whatsapp" placeholder="e.g. +94 77 123 4567" /></div>';
+      box.appendChild(el);
+      el.querySelector("[data-branch-head]").textContent =
+        "Branch " + (i + 1) + " — " + (branch.name || "Branch");
+      [["Name","name"],["Address","address"],["Phone","phone"],["Whatsapp","whatsapp"]]
+      .forEach(function(pair){
+        var input = el.querySelector("#branch" + i + pair[0]);
+        input.value = branch[pair[1]] || "";
+        input.addEventListener("input", function(){
+          branch[pair[1]] = input.value.trim();
+          if (pair[1] === "name") {
+            el.querySelector("[data-branch-head]").textContent =
+              "Branch " + (i + 1) + " — " + (branch.name || "Branch");
+          }
+        });
+      });
+    });
+  }
+  renderAdminBranches();
+  $("previewBranches").addEventListener("click", function(){ closeAdmin(); openContact(); });
+
   /* Keep typed values inside downloaded index.html */
   admin.querySelectorAll('input[type="text"], textarea').forEach(function(input){
     input.addEventListener("input", function(){
@@ -2308,7 +2616,8 @@
         headline:$("headlineInput").value, sub:$("subInput").value,
         strip:$("stripInput").value,
         strip1Dir:$("strip1Dir").value, strip2Dir:$("strip2Dir").value,
-        stripSpeed:$("stripSpeed").value, globeSpeed:$("globeSpeed").value,
+        stripSpeed:$("stripSpeed").value, stripSpeedVersion:2,
+        globeSpeed:$("globeSpeed").value,
         orbitSpeed:$("orbitSpeed").value, logo:state.logo
       },
       services:SERVICES.map(function(svc){
@@ -2316,7 +2625,13 @@
                  features:svc.features, cardImg:svc.cardImg, pageImg:svc.pageImg,
                  catalogue:svc.catalogue };
       }),
-      models:SERVICES[5].catalogue, gallery:GALLERY, contact:CONTACT
+      models:SERVICES[5].catalogue, gallery:GALLERY,
+      contact:Object.assign({}, CONTACT, {
+        social:Object.assign({}, SOCIAL),
+        branches:BRANCHES.map(function(b){ return Object.assign({}, b); })
+      }),
+      social:Object.assign({}, SOCIAL),
+      branches:BRANCHES.map(function(b){ return Object.assign({}, b); })
     };
   }
 
@@ -2391,15 +2706,25 @@
         $(pair[0]).value = CONTACT[pair[1]] || "";
       });
     }
+    mergeSocial(data.social);
+    if (data.contact) mergeSocial(data.contact.social);
+    SOCIAL_FIELDS.forEach(function(f){
+      var input = $(f[2]);
+      if (input) input.value = SOCIAL[f[0]] || "";
+    });
+    renderSocials();
+    mergeBranches(data.branches);
+    if (data.contact) mergeBranches(data.contact.branches);
+    renderAdminBranches();
     var set = data.settings || {};
     function setVal(id, v){ if (typeof v === "string" && v !== "") $(id).value = v; }
     setVal("nameInput", set.name); setVal("tagInput", set.tag);
     setVal("headlineInput", set.headline); setVal("subInput", set.sub);
     setVal("stripInput", set.strip);
     setVal("strip1Dir", set.strip1Dir); setVal("strip2Dir", set.strip2Dir);
-    setVal("stripSpeed", set.stripSpeed); setVal("globeSpeed", set.globeSpeed);
+    setVal("globeSpeed", set.globeSpeed);
     setVal("orbitSpeed", set.orbitSpeed);
-    if (set.stripSpeed) document.documentElement.style.setProperty("--strip-duration", set.stripSpeed + "s");
+    applyStripSpeed(effectiveStripSpeed(set));
     if (set.globeSpeed) document.documentElement.style.setProperty("--globe-duration", set.globeSpeed + "s");
     if (set.orbitSpeed) state.orbitSeconds = Number(set.orbitSpeed) || state.orbitSeconds;
     if (typeof set.logo === "string") setLogo(set.logo);
@@ -2573,7 +2898,7 @@
       var clone = document.documentElement.cloneNode(true);
       /* remove everything the script rebuilds on open */
       ["cards","servicesMenu","mobileLinks","footerServices","adminServices",
-       "adminGallery","stripTrack1","stripTrack2","pageContent"]
+       "adminGallery","adminBranches","stripTrack1","stripTrack2","stripPreviewTrack","pageContent"]
         .forEach(function(id){
           var el = clone.querySelector("#" + id);
           if (el) el.innerHTML = "";
@@ -2676,9 +3001,9 @@
     setVal("headlineInput", set.headline); setVal("subInput", set.sub);
     setVal("stripInput", set.strip);
     setVal("strip1Dir", set.strip1Dir); setVal("strip2Dir", set.strip2Dir);
-    setVal("stripSpeed", set.stripSpeed); setVal("globeSpeed", set.globeSpeed);
+    setVal("globeSpeed", set.globeSpeed);
     setVal("orbitSpeed", set.orbitSpeed);
-    if (set.stripSpeed) document.documentElement.style.setProperty("--strip-duration", set.stripSpeed + "s");
+    applyStripSpeed(effectiveStripSpeed(set));
     if (set.globeSpeed) document.documentElement.style.setProperty("--globe-duration", set.globeSpeed + "s");
     if (set.orbitSpeed) state.orbitSeconds = Number(set.orbitSpeed) || state.orbitSeconds;
     if (set.logo) setLogo(set.logo);
@@ -2686,6 +3011,7 @@
   })();
 
   applyStrip();
+  applyStripSpeed($("stripSpeed").value);
   applyName();
   applyHeadline();
   initCloud();
