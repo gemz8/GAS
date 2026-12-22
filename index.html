@@ -833,10 +833,94 @@
     .inner-services-menu{left:-4.6rem;width:min(320px,calc(100vw - 1.6rem))}
   }
 
+
+  /* ===== GEMZ pill in the middle, all pages (sample style) ===== */
+  .nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+  .nav .brand{grid-column:2;justify-self:center}
+  .nav-links{grid-column:3;justify-self:end;margin-left:0}
+  .burger{grid-column:3;justify-self:end;margin-left:0}
+  .gemz-pill{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;
+    gap:.95rem;text-align:center;text-decoration:none;min-width:0;max-width:min(94vw,500px);
+    padding:.58rem clamp(1.6rem,5vw,3rem) .54rem;border-radius:999px;
+    border:1.5px solid transparent!important;
+    background:linear-gradient(rgba(1,6,16,.86),rgba(1,6,16,.86)) padding-box,
+      conic-gradient(from var(--btn-a),rgba(46,168,255,.14),#2ea8ff,#bfe6ff,#2ea8ff,rgba(46,168,255,.14)) border-box!important;
+    box-shadow:0 0 22px rgba(46,168,255,.45),inset 0 0 18px rgba(46,168,255,.14);
+    animation:btn-circle 3.2s linear infinite;backdrop-filter:blur(10px)}
+  .gemz-pill .brand-name{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+  .gemz-pill .brand-name b,.inner-brand.gemz-pill b{
+    font-family:"Cinzel",serif;font-weight:800;font-size:clamp(1.65rem,4vw,2.25rem);
+    letter-spacing:.38em;text-indent:.38em;line-height:1.05;color:#fff;white-space:nowrap;
+    text-shadow:0 0 18px rgba(46,168,255,.45)}
+  .gemz-pill .brand-name span,.inner-brand.gemz-pill small{
+    font-family:"Montserrat",sans-serif;font-weight:700;font-size:.62rem;
+    letter-spacing:.52em;text-indent:.52em;text-transform:uppercase;color:var(--gold)!important;white-space:nowrap}
+  .gemz-pill .brand-logo{position:static;transform:none;flex:none;
+    width:48px;height:42px;border:0;background:transparent;box-shadow:none;overflow:visible}
+  .gemz-pill .brand-logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(46,168,255,.8))}
+  .inner-brand.gemz-pill{justify-self:center}
+  .inner-brand.gemz-pill .inner-logo{position:static;transform:none;flex:none;
+    width:48px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(46,168,255,.8))}
+  .page-top{padding-top:1.15rem}
+  .headline{top:clamp(7.1rem,15%,8.4rem)}
+  @media (max-width:900px){
+    .headline{top:6.4rem}
+    .gemz-pill{padding:.5rem 1.25rem .46rem;gap:.65rem}
+    .gemz-pill .brand-logo,.inner-brand.gemz-pill .inner-logo{width:38px;height:34px}
+    .gemz-pill .brand-name b,.inner-brand.gemz-pill b{font-size:1.32rem;letter-spacing:.26em;text-indent:.26em}
+    .gemz-pill .brand-name span,.inner-brand.gemz-pill small{font-size:.54rem;letter-spacing:.42em;text-indent:.42em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gemz-pill{animation:none!important}
+  }
+
   /* Scrollbar hidden on all pages/modals — scrolling still works (wheel/touch/keyboard) */
   html,body,*{scrollbar-width:none;-ms-overflow-style:none}
   ::-webkit-scrollbar{width:0;height:0;display:none}
   *::-webkit-scrollbar{width:0;height:0;display:none}
+
+  /* ===== Font animation: gentle blue-gold luxury shimmer on GEMZ pill + big Cinzel headlines ===== */
+  @keyframes font-shimmer{
+    0%{background-position:110% center}
+    100%{background-position:-110% center}
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .gemz-pill .brand-name b,.inner-brand.gemz-pill b,
+    .headline h1,.headline h1 .gold,
+    .page-hero h2,.section-title,.detail-head h2,.catalogue-intro h3,.model-body h3{
+      background-image:linear-gradient(100deg,
+        #ffffff 0%,#d9f1ff 24%,#63c4ff 38%,#ffffff 50%,
+        #f6c97a 62%,#ffffff 76%,#bfe6ff 100%);
+      background-size:220% auto;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent!important;
+      text-shadow:none!important;
+      filter:drop-shadow(0 2px 10px rgba(0,0,0,.82)) drop-shadow(0 0 12px rgba(46,168,255,.28));
+      animation:font-shimmer 7s ease-in-out infinite alternate;
+    }
+    .gemz-pill .brand-name span,.inner-brand.gemz-pill small{
+      background-image:linear-gradient(100deg,
+        #f2b04e 0%,#ffe2ae 30%,#ffffff 50%,#9fd4ff 68%,#f2b04e 100%);
+      background-size:220% auto;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent!important;
+      text-shadow:none!important;
+      filter:drop-shadow(0 1px 6px rgba(0,0,0,.85));
+      animation:font-shimmer 7s ease-in-out infinite alternate;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gemz-pill .brand-name b,.inner-brand.gemz-pill b,
+    .gemz-pill .brand-name span,.inner-brand.gemz-pill small,
+    .headline h1,.headline h1 .gold,
+    .page-hero h2,.section-title,.detail-head h2,.catalogue-intro h3,.model-body h3{
+      animation:none!important;background-position:center center;
+    }
+  }
 </style>
 </head>
 <body>
@@ -851,17 +935,13 @@
     <div class="stage" id="stage">
       <!-- Transparent menu bar, white fonts, on the video top side -->
       <header class="nav">
-        <a class="brand" href="#" id="brandHome" aria-label="GEMZ Ai Studio home">
-          <span class="brand-logo" id="brandLogo">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 2.5 21 9l-9 12.5L3 9l9-6.5Z" stroke="#f2b04e" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M3 9h18M12 2.5 8 9l4 12.5L16 9l-4-6.5Z" stroke="#2ea8ff" stroke-width="1.1" stroke-linejoin="round"/>
-            </svg>
-            <img id="brandLogoImg" alt="Uploaded logo" />
+        <a class="brand gemz-pill" href="#" id="brandHome" aria-label="GEMZ Ai Studio home">
+          <span class="brand-logo has-img" id="brandLogo">
+            <img id="brandLogoImg" alt="GEMZ logo" />
           </span>
           <span class="brand-name">
-            <b id="brandName">GEMZ Ai Studio</b>
-            <span id="brandTag">Smart Digital Solutions</span>
+            <b id="brandName">GEMZ</b>
+            <span id="brandTag">AI STUDIO</span>
           </span>
         </a>
 
@@ -990,9 +1070,8 @@
       <span class="inner-services-wrap"><button type="button" id="innerServicesBtn" aria-haspopup="true" aria-expanded="false">Services <span aria-hidden="true">▾</span></button><span class="services-menu inner-services-menu" id="innerServicesMenu" role="menu" aria-label="Services menu"></span></span>
       <button type="button" data-inner-nav="gallery">Gallery</button>
     </nav>
-    <div class="inner-brand" aria-label="GEMZ Ai Studio">
-      <img class="inner-logo" id="innerLogoImg" src="data:image/webp;base64,UklGRogMAABXRUJQVlA4WAoAAAAQAAAAswAAmAAAQUxQSAkHAAABoIf//+Km+SSp0NJQ3LUd7u5uczfcU9xrcx/uMPd1Q+bSubsb7u7QFidt8v7jkrtLuLlFxATof///7/8/zj3lUlJqtezZZejEoddfUduTlJiQ8FsnpuGtX+07fvyYn9CHv9ywZvXqed1cv2Ea3fP1SewNvnNjI89vk7JzjhLJUx92+S1S40sifXz4b4/rtxL54LSY3xbuGYVEZW7T3xINXiJaj4z4zeC+ej/RG5xT4jdCe6J76m+Emrujyt/xV8BT56JR430X1PGYSIiPsRjrUpstUbRphCS5Yzx2xsU6RLLvvXyMpz9Lrx3KNfXdTy1+mSXV/jpq9jSUpDIvfPKRnd+OcARXv5+B1Y9NnZx+/zYKnmxmUEJ/rC6XVG5llKxvK2P1Amw9WNsJSj4ahLcu9spY6oJvyGtrUMW98Nrt94S9452VkuQZdyoaXqqikKm7Nq5Zu3Zd+LXr1hcCN8gBS7wEx8bEKXzFl7gpROJP0F8muz1pkK44ErkZMQrddlGyt4RZr/eiM7CujAMkLIf8q2Tam/tmiGLfwlAzNRaEUocNEfJnK3yvIbLozoXgADngDCgaJYtV368WbpiZ+As87hCq/ElEdl4mo9slqW4jK9cG4O1YB+hzBh5xWdFFjWyRGt/28Kqcp59+Nr347IB9j1WeujznmZX3Z1WUjck/wukuOve938LBOrLZhthSrVYB+DtoWIFdjxRrUQTkNk922zENeMblAMOBWYoaSXG5AG/GqMMWW/KnSSuBXZVla4UdcLSJzv3EHyC/YVRpgSFwhVT3XRuebir18gMfuu25DVgoB7wkAI8oul4x8FWilPikpRslxX8A8GNxW+ofgb21nGA5cEl0Ja0OwXBJcXMtPOqR1A/joRq2PAqkywGr7INDNaIrNY/thp+TJWl0vonChXGSSvx0ajdQ2N2OTqfgp2QnuAb4wB1dvYLBoWsBJhnUNDfMO71knMySuwCG2RD7JgT7ywkXAvcpuiZRUDPNsLOyQZ4RBYY5HhlLbjl2Xn/DQhv6BeHdeCdwfQCMj7IH2ORNXgtwZwip4zryhiv0VOaoQwB4zWUp6Vvw95ATlt0KgV7R5f6YXGmQ4VCdUKp6V2uFrrlvTxU1PA5sKmFpHLDK7QipeeBvG10VdzNfSvgY4KEwZheQKXnXAScaWym/GfKbyRGbn4YzLSLUz0TPapJanGG0pJ5ngRPtLNXN31ZWcr0KcKGVGcBcOWP7QiioH6GXsrOysrOzszPv/aa2pAEUdZXkWg6wymXB9RSjJWmuYbqFRvmws7pDtPPD3qoRWp37dsg3P9+TIuluDtSQpJbHgdOdLXQt+irRMMTwhDn3cmCyHLLJSTiUEqHBCutOqyPpRb4rZtAygLdiTXle5SoZO5wFPo0x1cMP3yY5RUoenGwSoaHhFBMjedfxvCtEvSNA0VWm+gbfjA1RZT+wp5KZ2LeA6+SUZbaAv22Ehpkw1svnXoW+E+DLRBPxHxR2VcjYz4FTrcxcG4APizmG6x0I9Iiqi2FgmDKbAYaaGMjjCvsUQD8T3p/gTA855yxguCVXRLIJ9gmjsYZvksJ4V59qGS7LcI+JYcBjctCLg3Cjlfj05cufzcmZWcWexziaEs77PcCQMBNZpvAXGpaHK7UWjtZxkvI74RkrqvgosKKmx5bYb1iTFE7XFAG/lApRadehVBMNTwA/JYS5GZghR30MNnitqGuAYA/JlmqHeFUmY98BSA+Rye0ymbwFyKsdKmU/bK3oLN0LKexpqc0Z/K1s6lzITDPq6wd2VJJU48COimY87wDBnqEWAuly1tgPYbGl1uaGmhsCQ0y5XwC4S9ICRsv0EoC0EM0L4JfSDqPLYF9q9NxOYRtTan4MOFxbzU7+nGRujOE2g/sFCPST0xZ7B+ZbOm1qmLkV7KtqTosB7lMOQ2S+bxB4ztDrLHwS6zhqVcCJPpEYair+B76Ls1BzL3Bwkv/zBAu184CfE6TEj6HoCll2xZ1zyoaNdSycMTXGVM3DPCWrMwECRRfKYtIvwOHq0hDglRhr3svOPc8S+CHVvltM9Qhyq6Va+wFecVvRy0Cgi5JXQ0ErWU8efe4p7gnY2NtMK3OLTY2DqyzpbuBMJ1meATBUGUBOgjfJavGmNziAkpYGOXV/q/gwlwfCfQc/10tJPS90ypOcbG6t8jZ43GVtkGFJpT3Anl/Wrrb6y7bHnUDqtxr8P62av+j+p198czvQz1DtIJB35GjYI4UcLGdNIzlYW9b7Gja+gO05zqDSo1/fh+nveiaozQpsvLWJx1KxbxbIclyr5YZIPuAQkip3GJDm8/l8o0b5fGljR5XWpRNG+nxpab6wEzMyMjJu8sVbUpPK1kpOuvnG7KysrKwbJ440jrLqG9veOf73///+/2djAFZQOCBYBQAA8CYAnQEqtACZAD4xGIlEIiGIbqp+EAGCWVu4XPr4DFDyBKI/OPv3tCJZetfFX6gPEr/vfUA/gH+V9QH61frN2APQA/XP0QPYA/ar2AP2V9UT/T/uH8Bf7K/sn8AH8m/pn/i1rLwB/FvwY/U3vx8+j4N9lcnR+Ozln9P/I7go+Pfyj/X6MBxsMcHqV/wn/G/vv5Ge1D5i/4P9n+AP+X/zP/Y/23qbvZC/ZEY3ALQJUNy5jfRdKhlzGZQMOPVExwjKONKvG1WvK3XhWk/ORzDi6iCWLQNflP4P0Ls+wEWXL04j/OYLGckZlSCSHw4rw9Gy5dxEt4Nnd2qqmW2+7Uuq+rJu05paLkc5DcB7M+LZp9CxAnRBpMp+MRjHwVctwfmF5wThmsGG4v+x8vtQZdKhuXMb6LpUMuY30XSoZcxvlwAA/v/gEaA/Xqbcfu1vEEx5f4DNvbEB1D/P0URqaMsvrFgdOxfL0N17XdZ3CPDxyBVbxkVHTY3Cod5+uy8THtEIW8whBVaIR2I9GqoJQzW/btz2TSHJ/OmDEC//CW83TebC1hm/7xoaOQeSs134PrG4u/mDLpaVu+G4K/UYXXUpUfo6gO33xcisYyLuPiI9zeJCAl27lNeysqgsIvBawKkC65LHKymj+9pu1++/kAh7dS3YjG0NPZxTP1N0iZ8sf8kf//J3dShsLo1nHSxG6hqqXPjnslGx0tKFjufpw6uYHdrHX/w5CvnY67tE5GVfZCjBlCHeeaaIcc7q5bESBw7XwdFXytNzn1a4nPKxNtxt11bk2IUlaLi40tyVn22hOAY5zL8hmd9G2KJZBscAgNNccuLHwlEoAuvWkQpNgThktnm2WbZyz9fVwGv2tTMPzVp4MYUQZgvrgLM9o7iJUwFxx8GX0R315C24Di2oNgLwQ1fn+JAiVg0nYSYF22qzFDyYA8F04D2B3W7eVXsjqfDsSC8afz3Nnhd/brrLqlf/z3/QdN7BsL4Bui9DXd4pg8S7ywGRkZtUNyyByvfb1FUHlP0frIjTevliX103YlnlHkdn9sfCqaZX24kZ6pzG7AwicX3Z9jHmMWTIh6LP61Pt/WqxEJSOnVw+wek7UyEHT/u6F77QXPjpPZ03EBCNSwy3dXFA5CLWDvVyoymcGoDR+m3m7qCTseGdRkDmuRpr6sWQ6CksOhfpeN8r5oCOftP/MyVUij47zxJPNAdInNl157TQIdCp+EsJmRG44Ah7z543KQ/VUCM+wPQ5H/Pys5Nf7s1l8Wvj+2Z0Ro/6ZGR2FwuTI6wf//W5r8j1/L5Lo0Wz0xjZ5JINS46FTdvtoaN4w1tkwH6oEzImsLK/1ZgMj9u3K/2/sXGr0Xdx2utj0Nn++bMlmARaLsZ7/9FriHgXPoRm7xcAEgNBNZb3gMgiVr+F/R6WlSqq+Exmu3X1S1RrhwGTy9QKpTctjYASqc4tg2fq4iNX/B2z5TjeSOeKBg//KnZcVWfzu3KPNHKiusw3jiT/4mK+7wmQR9ZRcE9o9S8luieT4P3+KGso7dMozRBUluf/XpjXxW/+WrEszvO5qPKj73hl2/3MJ9uSnNT/Aj7VfH/x/97ae/HHWU7optrd7jeE6/+yUZg7Q78Dfm18r5L/GI0mUZX7VLrRgH/+XMkxm3KAeBCx+rHxHx9/V4aYsGn99b+W2sx/eo57MkItpU9LA/vR8cqh+VbjK2TexDxGiBRX87VKiGlY98vGrcbJt7QjzCtBHdCvfeRrfZvRqsg4MjpgAxH9f4a6P1zgZ7modIlbCMfVGBZdDJk6/+39lv+39pT/6BgABKf2/wr/b+wAAAAA" alt="GEMZ logo" /><b id="pageBrand">GEMZ</b>
-      <small>Ai Studio · Smart Digital Services</small>
+    <div class="inner-brand gemz-pill" aria-label="GEMZ Ai Studio">
+      <img class="inner-logo" id="innerLogoImg" src="data:image/webp;base64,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" alt="GEMZ logo" /><span class="brand-name"><b id="pageBrand">GEMZ</b><small>AI STUDIO</small></span>
     </div>
     <nav class="inner-menu right" aria-label="Inner page actions">
       <button type="button" data-inner-nav="contact">Contact</button>
@@ -2619,10 +2698,13 @@
 
   /* Logo + name */
   var innerLogoFallback = ($("innerLogoImg") || {}).src || "";
+  if (innerLogoFallback && $("brandLogoImg") && !$("brandLogoImg").src) $("brandLogoImg").src = innerLogoFallback;
   function setLogo(src){
     state.logo = src || "";
-    ["brandLogo", "footerLogo"].forEach(function(id){ $(id).classList.toggle("has-img", !!src); });
-    $("brandLogoImg").src = src || "";
+    var shown = src || innerLogoFallback;
+    $("brandLogo").classList.toggle("has-img", !!shown);
+    $("footerLogo").classList.toggle("has-img", !!src);
+    $("brandLogoImg").src = shown;
     $("footerLogoImg").src = src || "";
     if ($("innerLogoImg")) $("innerLogoImg").src = src || innerLogoFallback;
     $("logoThumb").classList.toggle("has-img", !!src);
@@ -2638,10 +2720,10 @@
 
   function applyName(){
     state.company = $("nameInput").value.trim() || "GEMZ Ai Studio";
-    $("brandName").textContent = state.company;
+    $("brandName").textContent = (state.company.split(/\s+/)[0] || "GEMZ").toUpperCase();
     $("footerName").textContent = state.company;
-    $("pageBrand").textContent = state.company;
-    $("brandTag").textContent = $("tagInput").value.trim();
+    $("pageBrand").textContent = (state.company.split(/\s+/)[0] || "GEMZ").toUpperCase();
+    $("brandTag").textContent = "AI STUDIO";
     $("copyright").textContent = "© 2026 " + state.company + ". All Rights Reserved.";
     document.title = state.company + " — Home";
   }
