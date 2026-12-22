@@ -9,7 +9,7 @@
 <meta name="description" content="GEMZ Ai Studio — E-Card, E-Post, ERP / CRM Cloud Management, Cloud Software, Web Development, AI Model Bank and Other Services." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --black:#000;
@@ -659,6 +659,138 @@
   @media (prefers-reduced-motion:reduce){
     .strip-track,.strip-preview-track,.globe-texture,.meridian,.ring,.star{animation:none!important}
   }
+
+  /* ===== Homepage buttons only: blue circling animation (wcg style) ===== */
+  @property --btn-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes btn-circle{to{--btn-a:360deg}}
+  .nav-links>a,.nav-links>button,.burger,.pause-btn,
+  .services-menu button,.mobile-menu button:not(.mobile-close),
+  .footer-col button,.footer-col a,.socials a{
+    border:1.5px solid transparent!important;
+    background:
+      linear-gradient(rgba(2,12,28,.72),rgba(2,12,28,.72)) padding-box,
+      conic-gradient(from var(--btn-a),rgba(46,168,255,.12),#2ea8ff,#bfe6ff,#2ea8ff,rgba(46,168,255,.12)) border-box!important;
+    box-shadow:0 0 12px rgba(46,168,255,.35),inset 0 0 10px rgba(46,168,255,.12);
+    animation:btn-circle 3.2s linear infinite;
+    transition:box-shadow .25s ease,color .25s ease;
+  }
+  .nav-links>a,.nav-links>button{border-radius:999px}
+  .services-menu button,.mobile-menu button:not(.mobile-close){border-radius:12px;margin:.18rem 0}
+  .footer-col button,.footer-col a{border-radius:999px;padding:.34rem .8rem;margin:.18rem 0;width:fit-content}
+  .nav-links>a:hover,.nav-links>button:hover,.burger:hover,.pause-btn:hover,
+  .services-menu button:hover,.mobile-menu button:not(.mobile-close):hover,
+  .footer-col button:hover,.footer-col a:hover,.socials a:hover{
+    color:#fff;box-shadow:0 0 22px rgba(46,168,255,.75),inset 0 0 14px rgba(46,168,255,.25);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nav-links>a,.nav-links>button,.burger,.pause-btn,
+    .services-menu button,.mobile-menu button:not(.mobile-close),
+    .footer-col button,.footer-col a,.socials a{animation:none!important}
+  }
+
+  /* ===== Homepage 7 service cards: glass cards (wcg style) ===== */
+  .cards .card{
+    background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(70,170,255,.10) 45%,rgba(8,30,64,.22))!important;
+    border:1px solid rgba(110,190,255,.55)!important;
+    box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 26px rgba(46,168,255,.35),
+      inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 18px rgba(46,168,255,.14)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    backdrop-filter:blur(14px) saturate(150%);
+  }
+  .cards .card-media{
+    background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(46,168,255,.10) 55%,rgba(8,30,64,.16))!important;
+  }
+  .cards .card-media::after{
+    background:linear-gradient(180deg,transparent 45%,rgba(3,10,22,.38));
+  }
+  .cards .card-body b,.cards .card-body span{
+    text-shadow:0 1px 10px rgba(0,0,0,.85);
+  }
+  .cards .card:hover,.cards .card:focus-visible,.cards .card.touched{
+    border-color:rgba(191,230,255,.9)!important;
+    box-shadow:0 22px 54px rgba(0,0,0,.5),0 0 38px rgba(46,168,255,.65),
+      inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 22px rgba(46,168,255,.22)!important;
+  }
+
+  /* ===== Inner pages: totally black + blue full pages (wcg / Luxncard structure) ===== */
+  .overlay{background:#000}
+  .page-modal{inset:0;border-radius:0;background:
+    radial-gradient(900px 480px at 85% -5%,rgba(46,168,255,.20),transparent 60%),
+    radial-gradient(760px 420px at 8% 18%,rgba(20,90,200,.16),transparent 60%),
+    #000;color:#fff;font-family:"Montserrat",system-ui,sans-serif;box-shadow:none}
+  .inner-strip{position:sticky;top:0;z-index:8;overflow:hidden;background:#000;
+    border-bottom:1px solid rgba(110,190,255,.35);padding:.42rem 0;white-space:nowrap}
+  .inner-strip .strip-track{animation:strip-move var(--strip-duration) linear infinite}
+  .page-top{top:31px;z-index:7;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    gap:.8rem;padding:.65rem clamp(.8rem,3vw,2rem);background:rgba(0,3,12,.88);
+    border-bottom:1px solid rgba(110,190,255,.35);backdrop-filter:blur(14px)}
+  .inner-menu{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+  .inner-menu.right{justify-content:flex-end}
+  .inner-menu button,.page-modal .btn,.page-modal .chip,.filter-chip{
+    color:#fff!important;border:1.5px solid transparent!important;border-radius:999px;cursor:pointer;
+    background:linear-gradient(rgba(2,12,28,.82),rgba(2,12,28,.82)) padding-box,
+      conic-gradient(from var(--btn-a),rgba(46,168,255,.12),#2ea8ff,#bfe6ff,#2ea8ff,rgba(46,168,255,.12)) border-box!important;
+    box-shadow:0 0 12px rgba(46,168,255,.35),inset 0 0 10px rgba(46,168,255,.12);
+    animation:btn-circle 3.2s linear infinite;font-family:"Montserrat",sans-serif;font-weight:600}
+  .inner-menu button{padding:.52rem .95rem;min-height:42px;font-size:.86rem}
+  .inner-menu button:hover,.page-modal .btn:hover,.page-modal .chip:hover,.filter-chip:hover,
+  .filter-chip.active,.page-modal .chip.current{box-shadow:0 0 24px rgba(46,168,255,.85),inset 0 0 16px rgba(46,168,255,.30)}
+  .inner-brand{display:flex;flex-direction:column;align-items:center;gap:.08rem;text-align:center;min-width:150px}
+  .inner-brand .gem{font-size:1.35rem;color:#2ea8ff;text-shadow:0 0 18px rgba(46,168,255,.9);line-height:1}
+  .inner-brand b{font-family:"Cinzel",serif;font-size:clamp(1.15rem,3vw,1.65rem);letter-spacing:.28em;color:#fff}
+  .inner-brand small{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;color:#9fd4ff}
+  .page-modal .btn.primary,.page-modal .btn.gold{color:#fff!important}
+  .page-hero{min-height:300px;border-bottom:1px solid rgba(110,190,255,.35)}
+  .page-hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,4,16,.92))}
+  .page-hero .inner{width:min(1180px,100%);margin:0 auto}
+  .page-hero h2,.section-title,.model-body h3,.detail-head h2,.catalogue-intro h3,
+  .branch-card h4,.contact-card b,.gallery-tile .cap,.gallery-photo .cap{
+    font-family:"Cinzel",serif!important;letter-spacing:.06em;color:#fff!important}
+  .section-title{font-size:clamp(1.35rem,3vw,1.9rem);text-transform:uppercase}
+  .page-body{max-width:1180px;margin:0 auto;width:100%}
+  .page-body.wide{max-width:1180px}
+  .page-body p,.article p,.article p:first-child{color:rgba(235,245,255,.88)}
+  .section-sub,.model-headline,.feature span,.branch-card p,.catalog-count{color:rgba(190,220,250,.78)!important}
+  .catalogue-intro{max-width:none;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(46,168,255,.08));
+    border:1px solid rgba(110,190,255,.5);box-shadow:0 0 28px rgba(46,168,255,.22);backdrop-filter:blur(12px)}
+  .catalog-tools{align-items:center}
+  .catalog-tools input[type="search"],.catalog-tools select{
+    background:rgba(2,12,28,.9)!important;color:#fff!important;border:1px solid rgba(110,190,255,.55)!important;
+    border-radius:999px;padding:.7rem 1rem;min-height:46px;font-family:"Montserrat",sans-serif}
+  .catalog-tools select{cursor:pointer}
+  .filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1.15rem}
+  .filter-chip{padding:.52rem 1rem;min-height:42px;font-size:.84rem}
+  .model-grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1.25rem}
+  .model-card,.feature,.branch-card,.contact-card,.detail-use,.empty-note{
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(46,168,255,.06) 55%,rgba(4,18,40,.35))!important;
+    border:1px solid rgba(110,190,255,.45)!important;color:#fff!important;border-radius:20px;
+    box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 22px rgba(46,168,255,.20),inset 0 1px 0 rgba(255,255,255,.22);
+    backdrop-filter:blur(12px) saturate(140%)}
+  .model-card{overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+  .model-card:hover{transform:translateY(-5px);box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 38px rgba(46,168,255,.55)}
+  .model-body h3{font-size:1.12rem;text-transform:uppercase}
+  .detail-head .detail-short{color:#9fd4ff}
+  .detail-hero{border:1px solid rgba(110,190,255,.5);box-shadow:0 0 34px rgba(46,168,255,.30)}
+  .use-chip{background:rgba(46,168,255,.14);border-color:rgba(110,190,255,.6);color:#bfe6ff}
+  .gallery-tile,.gallery-photo{border:1px solid rgba(110,190,255,.45);border-radius:20px;
+    box-shadow:0 0 22px rgba(46,168,255,.22)}
+  .contact-form label{color:rgba(235,245,255,.9)}
+  .contact-form input,.contact-form textarea,.contact-form select{
+    background:rgba(2,12,28,.92)!important;color:#fff!important;border:1px solid rgba(110,190,255,.5)!important;
+    border-radius:12px;font-family:"Montserrat",sans-serif}
+  .contact-card .ic,.branch-card .branch-pin{border-radius:50%;background:rgba(46,168,255,.14);
+    border:1px solid rgba(110,190,255,.65);color:#9fd4ff;box-shadow:0 0 18px rgba(46,168,255,.45)}
+  .contact-card small{color:#9fd4ff}
+  @media (max-width:760px){
+    .page-top{grid-template-columns:1fr auto;top:30px}
+    .inner-brand{order:-1;grid-column:1/-1}
+    .inner-menu{gap:.35rem}.inner-menu button{padding:.45rem .7rem;font-size:.78rem}
+    .model-grid{grid-template-columns:1fr}
+    .page-hero{min-height:240px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .inner-menu button,.page-modal .btn,.page-modal .chip,.filter-chip,.inner-strip .strip-track{animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -805,11 +937,22 @@
 <!-- Normal page modal -->
 <div class="overlay" id="overlay"></div>
 <section class="page-modal" id="pageModal" role="dialog" aria-modal="true" aria-labelledby="pageTitle">
+  <div class="inner-strip" aria-label="Running announcement strip"><div class="strip-track" id="innerStripTrack"></div></div>
   <div class="page-top">
-    <b id="pageBrand">GEMZ Ai Studio</b>
-    <span class="spacer"></span>
-    <button class="btn" type="button" id="pageBack">← Back to Home</button>
-    <button class="btn primary" type="button" id="pageClose">Close ✕</button>
+    <nav class="inner-menu" aria-label="Inner page menu">
+      <button type="button" data-inner-nav="home">Home</button>
+      <button type="button" data-inner-nav="services">Services</button>
+      <button type="button" data-inner-nav="gallery">Gallery</button>
+    </nav>
+    <div class="inner-brand" aria-label="GEMZ Ai Studio">
+      <span class="gem" aria-hidden="true">◆</span><b id="pageBrand">GEMZ</b>
+      <small>Ai Studio · Smart Digital Services</small>
+    </div>
+    <nav class="inner-menu right" aria-label="Inner page actions">
+      <button type="button" data-inner-nav="contact">Contact</button>
+      <button type="button" id="pageBack">← Home</button>
+      <button type="button" id="pageClose">Close ✕</button>
+    </nav>
   </div>
   <div id="pageContent"></div>
 </section>
@@ -1550,6 +1693,7 @@
   /* Normal page modal */
   var overlay = $("overlay"), pageModal = $("pageModal"), pageContent = $("pageContent");
   function openPage(html){
+    syncInnerStrip();
     pageContent.innerHTML = html;
     overlay.classList.add("open");
     pageModal.classList.add("open");
@@ -1565,6 +1709,19 @@
   }
   $("pageClose").addEventListener("click", closePage);
   $("pageBack").addEventListener("click", function(){ closePage(); goHome(); });
+  function syncInnerStrip(){
+    var src = $("stripTrack1"), dst = $("innerStripTrack");
+    if (src && dst) dst.innerHTML = src.innerHTML;
+  }
+  document.querySelectorAll("[data-inner-nav]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var nav = b.getAttribute("data-inner-nav");
+      if (nav === "gallery") openGallery();
+      else if (nav === "contact") openContact();
+      else if (nav === "services") openService(0);
+      else { closePage(); goHome(); }
+    });
+  });
   overlay.addEventListener("click", function(){ closePage(); closeAdmin(); });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") { closePage(); closeAdmin(); closeLock(); closeMobile(); toggleServices(false); }
@@ -1709,7 +1866,7 @@
   function catalogueCardHtml(item, i, label){
     var initial = (item.name || label).trim().charAt(0).toUpperCase() || "G";
     var searchText = [item.name, item.headline, item.category, item.desc].join(" ").toLowerCase();
-    return '<article class="model-card" data-cat-card data-search="' + escAttr(searchText) + '">' +
+    return '<article class="model-card" data-cat-card data-index="' + i + '" data-category="' + escAttr(item.category || "") + '" data-name="' + escAttr(item.name || label) + '" data-search="' + escAttr(searchText) + '">' +
       '<div class="model-photo" style="background:' + MODEL_GRADS[i % MODEL_GRADS.length] + '">' +
         (item.img ? '<img src="' + escAttr(item.img) + '" alt="' + escAttr(item.name || label) + ' photo" />'
                   : '<span class="initial" aria-hidden="true">' + esc(initial) + "</span>") +
@@ -1738,7 +1895,16 @@
         " to see the big image, video and full description.</p>" +
       '<div class="catalog-tools">' +
         '<input type="search" id="catSearch" placeholder="Search this catalogue…" aria-label="Search catalogue" />' +
+        '<label class="catalog-count">Sort by <select id="catSort" aria-label="Sort catalogue">' +
+          '<option value="default">Default</option><option value="az">Name A–Z</option>' +
+          '<option value="za">Name Z–A</option><option value="new">Newest first</option></select></label>' +
         '<span class="catalog-count" id="catCount">' + items.length + (items.length === 1 ? " item" : " items") + "</span>" +
+      "</div>" +
+      '<div class="filter-row" id="catFilters" aria-label="Filter by category">' +
+        ['All'].concat(items.map(function(x){ return x.category || ""; })
+          .filter(function(v,idx,a){ return v && a.indexOf(v) === idx; }))
+          .map(function(c,idx){ return '<button class="filter-chip' + (idx === 0 ? " active" : "") +
+            '" type="button" data-filter="' + escAttr(c) + '">' + esc(c) + "</button>"; }).join("") +
       "</div>" +
       '<div class="model-grid" id="catGrid">' +
         items.map(function(item, i){ return catalogueCardHtml(item, i, svc.catLabel || "Item"); }).join("") +
@@ -1746,19 +1912,38 @@
       '<div class="empty-note" id="catNone" style="display:none;margin-top:1rem">No item matches your search. Try another word, or contact us — we may have exactly what you need.</div>';
   }
   function bindCatalogue(svc, svcIndex){
-    var search = $("catSearch");
-    if (search) {
-      search.addEventListener("input", function(){
-        var q = search.value.trim().toLowerCase(), shown = 0;
-        pageContent.querySelectorAll("[data-cat-card]").forEach(function(card){
-          var hit = !q || card.getAttribute("data-search").indexOf(q) !== -1;
-          card.style.display = hit ? "" : "none";
-          if (hit) shown++;
-        });
-        $("catCount").textContent = shown + (shown === 1 ? " item" : " items");
-        $("catNone").style.display = shown ? "none" : "";
+    var search = $("catSearch"), sort = $("catSort"), grid = $("catGrid"), activeFilter = "All";
+    function applyCatalogue(){
+      var q = search ? search.value.trim().toLowerCase() : "", shown = 0;
+      pageContent.querySelectorAll("[data-cat-card]").forEach(function(card){
+        var hit = (!q || card.getAttribute("data-search").indexOf(q) !== -1) &&
+          (activeFilter === "All" || card.getAttribute("data-category") === activeFilter);
+        card.style.display = hit ? "" : "none";
+        if (hit) shown++;
       });
+      if ($("catCount")) $("catCount").textContent = shown + (shown === 1 ? " item" : " items");
+      if ($("catNone")) $("catNone").style.display = shown ? "none" : "";
     }
+    if (search) search.addEventListener("input", applyCatalogue);
+    pageContent.querySelectorAll("[data-filter]").forEach(function(b){
+      b.addEventListener("click", function(){
+        activeFilter = b.getAttribute("data-filter");
+        pageContent.querySelectorAll("[data-filter]").forEach(function(x){
+          x.classList.toggle("active", x === b);
+        });
+        applyCatalogue();
+      });
+    });
+    if (sort && grid) sort.addEventListener("change", function(){
+      var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-cat-card]"));
+      cards.sort(function(a,b){
+        if (sort.value === "az") return a.getAttribute("data-name").localeCompare(b.getAttribute("data-name"));
+        if (sort.value === "za") return b.getAttribute("data-name").localeCompare(a.getAttribute("data-name"));
+        if (sort.value === "new") return Number(b.getAttribute("data-index")) - Number(a.getAttribute("data-index"));
+        return Number(a.getAttribute("data-index")) - Number(b.getAttribute("data-index"));
+      });
+      cards.forEach(function(card){ grid.appendChild(card); });
+    });
     pageContent.querySelectorAll("[data-more-item]").forEach(function(b){
       b.addEventListener("click", function(){
         openCatalogueItem(svcIndex, Number(b.getAttribute("data-more-item")));
