@@ -239,8 +239,9 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',Cinzel,serif;font-weight:700;text-t
 .card h3{margin:0;font-size:27px;letter-spacing:.01em;line-height:1.22;min-height:66px;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.75),0 0 20px rgba(90,190,255,.28)}
 .card .sub{color:#ffffff;font-size:13.5px;margin-top:5px;font-weight:600}
 .stage{height:auto;aspect-ratio:1000/800;width:100%;display:grid;place-items:center;perspective:700px}
-.card .visual{width:100%;height:100%;display:grid;place-items:center}
-.card .mock{width:min(100%,260px);height:auto;aspect-ratio:1000/800}
+.card .stage{width:100%;height:auto;aspect-ratio:auto;margin:0 auto}
+.card .visual{width:100%;height:auto;display:grid;place-items:center}
+.card .mock{width:min(100%,360px);height:auto;aspect-ratio:1000/800}
 .visual{transition:transform .5s cubic-bezier(.22,.9,.3,1);animation:floaty 5s ease-in-out infinite}
 .card:hover .visual{animation-play-state:paused}
 .mock{filter:drop-shadow(0 22px 26px rgba(0,0,0,.6)) }
@@ -457,11 +458,13 @@ footer{border-top:1px solid rgba(80,160,255,.2);background:rgba(0,0,0,.7)}
 
 /* uploaded images (Admin uploads replace the drawn visual) */
 .up-img{width:240px;height:200px;object-fit:cover;border-radius:18px;border:1px solid rgba(80,160,255,.4);display:block}
-.cat-card .up-img,.card .up-img{width:100%;height:100%;aspect-ratio:1000/800;object-fit:contain;object-position:center;opacity:1;
+.cat-card .up-img{width:100%;height:100%;aspect-ratio:1000/800;object-fit:contain;object-position:center;opacity:1;
+  filter:brightness(1.18) saturate(1.28) contrast(1.04);border-color:rgba(150,215,255,.65)}
+.card .up-img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;opacity:1;
   filter:brightness(1.18) saturate(1.28) contrast(1.04);border-color:rgba(150,215,255,.65)}
 .art .stage .up-img{width:100%;height:180px;border-radius:0;border:0}
 .article .stage .up-img{width:100%;height:300px;border-radius:26px;border:0}
-.detail-visual .up-img{width:min(430px,78vw);height:320px;border-radius:22px}
+.detail-visual .up-img{width:min(520px,86vw);height:auto;object-fit:contain;border-radius:22px}
 .detail-visual.has-img{transform:none}
 .row-item .thumbv .up-img{width:100%;height:100%;border-radius:14px;border:0}
 .thumb{overflow:hidden;padding:0}
@@ -550,6 +553,29 @@ footer{border-top:1px solid rgba(80,160,255,.2);background:rgba(0,0,0,.7)}
   .card,.contact-card,.art,.stat{opacity:1;transform:none}
   .hv-texture,.hv-meridian,.hv-ring,.hv-star,.strip-track{animation:none!important}
 }
+
+/* AI Model Bank photo zoom — big photo opens in front of the page */
+.model-card .up-img,.detail-visual.model-zoom .up-img{cursor:zoom-in}
+.model-zoom-hint{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(0,0,0,.72);
+  color:#ffe38a;border:1px solid rgba(217,169,74,.65);border-radius:999px;padding:5px 11px;
+  font-size:12px;font-weight:800;pointer-events:none}
+.detail-stage .model-zoom-hint{display:none}
+.detail-stage:has(.detail-visual.model-zoom .up-img) .model-zoom-hint{display:block}
+#modelLightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:22px}
+#modelLightbox.on{display:flex}
+#modelLightbox.preview{pointer-events:none;background:rgba(0,0,0,.72)}
+#modelLightbox img{max-width:min(94vw,1400px);max-height:92vh;width:auto;height:auto;object-fit:contain;
+  border-radius:18px;border:1px solid rgba(150,215,255,.7);
+  box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 42px rgba(70,185,255,.30);
+  animation:modelZoomIn .28s cubic-bezier(.22,.9,.3,1)}
+@keyframes modelZoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+#modelLightbox .lb-close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;
+  background:#000;color:#ffe38a;border:1px solid rgba(217,169,74,.8);font-size:22px;font-weight:800;cursor:pointer}
+#modelLightbox.preview .lb-close{display:none}
+#modelLightbox .lb-name{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+  background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(150,215,255,.5);border-radius:999px;
+  padding:7px 16px;font-size:13px;font-weight:700;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -671,7 +697,7 @@ footer{border-top:1px solid rgba(80,160,255,.2);background:rgba(0,0,0,.7)}
       <div>
         <div class="detail-stage">
           <span class="ring"></span><span class="ring ring2"></span>
-          <div class="detail-visual" id="detailVisual"></div>
+          <div class="detail-visual" id="detailVisual"></div><span class="model-zoom-hint">🔍 Zoom</span>
         </div>
         <div class="thumbs" id="thumbs">
           <button class="thumb active" data-view="0">View 1</button>
@@ -1315,7 +1341,7 @@ function buildMenus(){
 
 /* ================= cards ================= */
 function cardHTML(it,idx){
-  return '<article class="card" style="animation-delay:'+((idx||0)%6*110)+'ms">'
+  return '<article class="card'+(it.cat==='ai'?' model-card':'')+'" style="animation-delay:'+((idx||0)%6*110)+'ms">'
     +(it.badge?'<span class="badge">'+esc(it.badge)+'</span>':'')
     +'<h3>'+esc(it.name)+'</h3><div class="sub">'+esc(it.sub)+'</div>'
     +'<div class="stage"><div class="visual">'+itemVisual(it,0)+'</div></div>'
@@ -1412,6 +1438,7 @@ function setThumb(n){
   setTimeout(function(){
     dv.innerHTML=itemVisual(current,n);
     dv.classList.toggle('has-img',!!dv.querySelector('.up-img'));
+    dv.classList.toggle('model-zoom',!!(current&&current.cat==='ai'));
     dv.style.opacity=1;},180);
 }
 document.querySelectorAll('.thumb').forEach(function(t){
@@ -2074,6 +2101,72 @@ document.getElementById('forgotPass').addEventListener('click',function(){
 
 /* init */
 applySettings();refreshSite();checkHash();loadCloud();
+</script>
+
+<!-- AI Model Bank lightbox: cursor over model photo opens it big, in front -->
+<div id="modelLightbox" role="dialog" aria-label="Model photo zoom">
+  <button type="button" class="lb-close" aria-label="Close zoom">✕</button>
+  <img alt="AI model photo, big view">
+  <div class="lb-name"></div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('modelLightbox');
+  var lbImg=lb.querySelector('img'), lbName=lb.querySelector('.lb-name');
+  var hoverTimer=null, pinned=false, currentSrc='';
+  function zoomImg(el){
+    if(!el||el.tagName!=='IMG')return null;
+    if(el.closest('.model-card')||el.closest('.detail-visual.model-zoom'))return el;
+    return null;
+  }
+  function show(img,pin){
+    pinned=!!pin; currentSrc=img.currentSrc||img.src;
+    lbImg.src=currentSrc; lbImg.alt=img.alt||'AI model photo, big view';
+    lbName.textContent=img.alt||'AI Model Bank';
+    lb.classList.add('on');
+    lb.classList.toggle('preview',!pinned);
+    if(pinned)document.body.style.overflow='hidden';
+  }
+  function hide(){
+    clearTimeout(hoverTimer); pinned=false; currentSrc='';
+    lb.classList.remove('on','preview'); lbImg.removeAttribute('src');
+    document.body.style.overflow='';
+  }
+  /* desktop: cursor over model photo -> big photo in front; move away -> closes */
+  document.addEventListener('mouseover',function(e){
+    if(pinned||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+    var img=zoomImg(e.target); if(!img)return;
+    if(currentSrc===(img.currentSrc||img.src)&&lb.classList.contains('on'))return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(function(){show(img,false);},260);
+  });
+  document.addEventListener('mouseout',function(e){
+    var img=zoomImg(e.target); if(!img||pinned)return;
+    if(e.relatedTarget&&img.contains(e.relatedTarget))return;
+    clearTimeout(hoverTimer);
+    if(lb.classList.contains('preview'))hide();
+  });
+  /* click / tap: big photo stays, ✕ or outside click or Esc closes */
+  document.addEventListener('click',function(e){
+    var img=zoomImg(e.target);
+    if(img){e.preventDefault();show(img,true);return;}
+    if(pinned&&(e.target===lb||e.target.closest('.lb-close')))hide();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&lb.classList.contains('on'))hide();
+  });
+  /* small Zoom hint on model cards (photo area only) */
+  var mo=new MutationObserver(function(){
+    document.querySelectorAll('.model-card .stage').forEach(function(st){
+      if(st.querySelector('.up-img')&&!st.querySelector('.model-zoom-hint')){
+        st.style.position='relative';
+        var h=document.createElement('span');h.className='model-zoom-hint';h.textContent='🔍 Zoom';
+        st.appendChild(h);
+      }
+    });
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
