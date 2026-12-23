@@ -565,17 +565,25 @@ footer{border-top:1px solid rgba(80,160,255,.2);background:rgba(0,0,0,.7)}
   background:rgba(0,0,0,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:22px}
 #modelLightbox.on{display:flex}
 #modelLightbox.preview{pointer-events:none;background:rgba(0,0,0,.72)}
-#modelLightbox img{max-width:min(94vw,1400px);max-height:92vh;width:auto;height:auto;object-fit:contain;
+#modelLightbox{padding:8px}
+#modelLightbox img{width:98vw;height:97vh;max-width:98vw;max-height:97vh;object-fit:contain;cursor:zoom-in;
   border-radius:18px;border:1px solid rgba(150,215,255,.7);
   box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 42px rgba(70,185,255,.30);
   animation:modelZoomIn .28s cubic-bezier(.22,.9,.3,1)}
 @keyframes modelZoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+#modelLightbox img.zoomed{transform:scale(2.3);cursor:zoom-out;animation:none}
+#modelLightbox .lb-close{z-index:2}
 #modelLightbox .lb-close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;
   background:#000;color:#ffe38a;border:1px solid rgba(217,169,74,.8);font-size:22px;font-weight:800;cursor:pointer}
 #modelLightbox.preview .lb-close{display:none}
 #modelLightbox .lb-name{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
   background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(150,215,255,.5);border-radius:999px;
   padding:7px 16px;font-size:13px;font-weight:700;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* image save / download block — visitor pages (Admin stays normal) */
+img,video,canvas,.visual,.stage{-webkit-user-drag:none;user-drag:none;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -2122,14 +2130,15 @@ applySettings();refreshSite();checkHash();loadCloud();
   function show(img,pin){
     pinned=!!pin; currentSrc=img.currentSrc||img.src;
     lbImg.src=currentSrc; lbImg.alt=img.alt||'AI model photo, big view';
-    lbName.textContent=img.alt||'AI Model Bank';
+    lbImg.classList.remove('zoomed');
+    lbName.textContent=(img.alt||'AI Model Bank')+(pinned?' · click photo = more bigger':'');
     lb.classList.add('on');
     lb.classList.toggle('preview',!pinned);
     if(pinned)document.body.style.overflow='hidden';
   }
   function hide(){
     clearTimeout(hoverTimer); pinned=false; currentSrc='';
-    lb.classList.remove('on','preview'); lbImg.removeAttribute('src');
+    lb.classList.remove('on','preview'); lbImg.classList.remove('zoomed'); lbImg.removeAttribute('src');
     document.body.style.overflow='';
   }
   /* desktop: cursor over model photo -> big photo in front; move away -> closes */
@@ -2152,6 +2161,22 @@ applySettings();refreshSite();checkHash();loadCloud();
     if(img){e.preventDefault();show(img,true);return;}
     if(pinned&&(e.target===lb||e.target.closest('.lb-close')))hide();
   });
+  lbImg.addEventListener('click',function(e){
+    if(!pinned)return;
+    e.stopPropagation();
+    lbImg.classList.toggle('zoomed');
+    pan(e);
+  });
+  function pan(e){
+    var x=(e.clientX/window.innerWidth*100), y=(e.clientY/window.innerHeight*100);
+    lbImg.style.transformOrigin=x+'% '+y+'%';
+  }
+  lb.addEventListener('mousemove',function(e){
+    if(pinned&&lbImg.classList.contains('zoomed'))pan(e);
+  });
+  lb.addEventListener('touchmove',function(e){
+    if(pinned&&lbImg.classList.contains('zoomed')&&e.touches[0])pan(e.touches[0]);
+  },{passive:true});
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&lb.classList.contains('on'))hide();
   });
@@ -2166,6 +2191,37 @@ applySettings();refreshSite();checkHash();loadCloud();
     });
   });
   mo.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<script>
+/* Block image save/download on visitor pages: right-click, drag, long-press.
+   Admin (#admin) stays normal so wasa can work. Screenshot cannot be blocked. */
+(function(){
+  function inAdmin(el){return el&&el.closest&&el.closest('#view-admin,#view-admin-login');}
+  function isMedia(el){
+    return el&&el.closest&&el.closest('img,video,canvas,.visual,.stage,.detail-visual,#modelLightbox');
+  }
+  document.addEventListener('contextmenu',function(e){
+    if(inAdmin(e.target))return;
+    if(isMedia(e.target))e.preventDefault();
+  });
+  document.addEventListener('dragstart',function(e){
+    if(inAdmin(e.target))return;
+    if(isMedia(e.target)||(e.target&&e.target.tagName==='IMG'))e.preventDefault();
+  });
+  document.addEventListener('selectstart',function(e){
+    if(inAdmin(e.target))return;
+    if(isMedia(e.target))e.preventDefault();
+  });
+  function lockImages(root){
+    (root||document).querySelectorAll('img').forEach(function(im){
+      im.draggable=false;im.setAttribute('draggable','false');
+    });
+  }
+  lockImages(document);
+  new MutationObserver(function(){lockImages(document);})
+    .observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
