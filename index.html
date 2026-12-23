@@ -584,6 +584,18 @@ footer{border-top:1px solid rgba(80,160,255,.2);background:rgba(0,0,0,.7)}
 img,video,canvas,.visual,.stage{-webkit-user-drag:none;user-drag:none;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 img{pointer-events:auto}
+
+/* zoom fix: hint always seen, X always seen, hover steady */
+.card .stage,.detail-stage{position:relative}
+.model-card .model-zoom-hint{display:block;z-index:6;font-size:13px;padding:7px 14px;
+  background:rgba(0,0,0,.85);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.model-card .visual{animation:none}
+#modelLightbox .lb-close{position:fixed;top:14px;right:14px;z-index:10001;
+  width:auto;height:52px;padding:0 20px;border-radius:999px;
+  background:#000;color:#ffe38a;border:2px solid #d9a94a;
+  font-size:18px;font-weight:800;box-shadow:0 6px 22px rgba(0,0,0,.8)}
+#modelLightbox.preview .lb-close{display:block}
+#modelLightbox .lb-name{z-index:10001}
 </style>
 </head>
 <body>
@@ -1352,14 +1364,15 @@ function cardHTML(it,idx){
   return '<article class="card'+(it.cat==='ai'?' model-card':'')+'" style="animation-delay:'+((idx||0)%6*110)+'ms">'
     +(it.badge?'<span class="badge">'+esc(it.badge)+'</span>':'')
     +'<h3>'+esc(it.name)+'</h3><div class="sub">'+esc(it.sub)+'</div>'
-    +'<div class="stage"><div class="visual">'+itemVisual(it,0)+'</div></div>'
+    +'<div class="stage"><div class="visual">'+itemVisual(it,0)+'</div>'
+    +(it.cat==='ai'&&(it.images||[])[0]?'<span class="model-zoom-hint">🔍 Zoom</span>':'')+'</div>'
     +'<div class="quote">Price on Request<small>ASK US FOR YOUR PACKAGE PRICE</small></div>'
     +'<ul class="feats">'+it.feats.slice(0,3).map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>'
     +'<div class="btns"><a class="btn wa" href="'+waHref('Hello GEMZ AI Studio, I want: '+it.name)+'" target="_blank" rel="noopener">Place Order</a>'
     +'<button class="btn ghost" data-detail="'+it.id+'">More Details</button></div></article>';
 }
 function tilt(scope){
-  scope.querySelectorAll('.card').forEach(function(card){
+  scope.querySelectorAll('.card:not(.model-card)').forEach(function(card){
     var v=card.querySelector('.visual');if(!v)return;
     card.addEventListener('mousemove',function(e){
       var r=card.getBoundingClientRect();
@@ -2113,7 +2126,7 @@ applySettings();refreshSite();checkHash();loadCloud();
 
 <!-- AI Model Bank lightbox: cursor over model photo opens it big, in front -->
 <div id="modelLightbox" role="dialog" aria-label="Model photo zoom">
-  <button type="button" class="lb-close" aria-label="Close zoom">✕</button>
+  <button type="button" class="lb-close" aria-label="Close zoom">✕ Close</button>
   <img alt="AI model photo, big view">
   <div class="lb-name"></div>
 </div>
@@ -2121,7 +2134,7 @@ applySettings();refreshSite();checkHash();loadCloud();
 (function(){
   var lb=document.getElementById('modelLightbox');
   var lbImg=lb.querySelector('img'), lbName=lb.querySelector('.lb-name');
-  var hoverTimer=null, pinned=false, currentSrc='';
+  var hoverTimer=null, hideTimer=null, pinned=false, currentSrc='';
   function zoomImg(el){
     if(!el||el.tagName!=='IMG')return null;
     if(el.closest('.model-card')||el.closest('.detail-visual.model-zoom'))return el;
@@ -2145,6 +2158,7 @@ applySettings();refreshSite();checkHash();loadCloud();
   document.addEventListener('mouseover',function(e){
     if(pinned||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
     var img=zoomImg(e.target); if(!img)return;
+    clearTimeout(hideTimer);
     if(currentSrc===(img.currentSrc||img.src)&&lb.classList.contains('on'))return;
     clearTimeout(hoverTimer);
     hoverTimer=setTimeout(function(){show(img,false);},260);
@@ -2153,7 +2167,10 @@ applySettings();refreshSite();checkHash();loadCloud();
     var img=zoomImg(e.target); if(!img||pinned)return;
     if(e.relatedTarget&&img.contains(e.relatedTarget))return;
     clearTimeout(hoverTimer);
-    if(lb.classList.contains('preview'))hide();
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(function(){
+      if(!pinned&&lb.classList.contains('preview'))hide();
+    },450);
   });
   /* click / tap: big photo stays, ✕ or outside click or Esc closes */
   document.addEventListener('click',function(e){
