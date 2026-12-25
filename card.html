@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudProX Card</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{background:#040a20;color:#f3d27a;font-family:Arial;text-align:center;padding-top:60px}</style>
+</head><body>
+<div id="msg">Opening CloudProX card…</div>
+<script>
+var SB_URL="https://hkdgsmfhpjqqhdejoefr.supabase.co";
+var SB_KEY="sb_publishable_ypWNZyPv9Dnw5yT-5aUV8w_71D3Peu9";
+(async function(){
+  var id=new URLSearchParams(location.search).get("id");
+  if(!id){document.getElementById("msg").textContent="Card not found.";return;}
+  try{
+    var sb=window.supabase.createClient(SB_URL,SB_KEY);
+    var r=await sb.from("cloudprox_links").select("url").eq("id",id).single();
+    if(r.error||!r.data||!r.data.url){document.getElementById("msg").textContent="Card not found.";return;}
+    location.replace(r.data.url);
+  }catch(e){document.getElementById("msg").textContent="Please try again.";}
+})();
+</script></body></html>

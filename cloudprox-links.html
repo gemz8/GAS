@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudProX Links — GEMZ Ai Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{background:#040a20;color:#e8ecff;font-family:Arial,sans-serif;margin:0;padding:20px}
+.wrap{max-width:760px;margin:auto}h1{color:#f3d27a;font-size:24px}
+.card{background:#0a1430;border:1px solid #d4af37;border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;margin:10px 0 4px;color:#9db4ff;font-size:13px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #334;background:#060d26;color:#fff}
+button{background:#d4af37;color:#040a20;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.alt{background:#16265c;color:#fff}.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qr{background:#fff;padding:8px;border-radius:8px}.qr img,.qr canvas{display:block}
+small{color:#9db4ff;word-break:break-all}#msg{color:#7dffb0;min-height:20px}
+</style></head><body><div class="wrap">
+<h1>CloudProX Links</h1>
+<div class="card" id="loginBox">
+<label>Owner email</label><input id="email" value="infogemzlk@gmail.com">
+<label>Password</label><input id="pass" type="password">
+<button onclick="login()">Login</button></div>
+<div class="card" id="addBox" style="display:none">
+<label>Customer name</label><input id="name" placeholder="Example: Sharik Sailani">
+<label>Short id (small letters, no space)</label><input id="cid" placeholder="Example: sharik">
+<label>Card link (paste full CloudProX link)</label><input id="url" placeholder="https://gemz8.github.io/CloudProX/?c=...">
+<button onclick="saveLink()">Save Link</button>
+<button class="alt" onclick="logout()">Logout</button></div>
+<div id="msg"></div><div id="list"></div></div>
+<script>
+var SB_URL="https://hkdgsmfhpjqqhdejoefr.supabase.co";
+var SB_KEY="sb_publishable_ypWNZyPv9Dnw5yT-5aUV8w_71D3Peu9";
+var sb=window.supabase.createClient(SB_URL,SB_KEY);
+function shortUrl(id){return "https://aistudio.gemz.lk/card.html?id="+id;}
+function setMsg(t){document.getElementById("msg").textContent=t;}
+async function login(){var r=await sb.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("pass").value});if(r.error){setMsg("Login failed: "+r.error.message);return;}showAdmin();}
+async function logout(){await sb.auth.signOut();location.reload();}
+function showAdmin(){document.getElementById("loginBox").style.display="none";document.getElementById("addBox").style.display="block";loadList();}
+async function saveLink(){var name=document.getElementById("name").value.trim();var id=document.getElementById("cid").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");var url=document.getElementById("url").value.trim();if(!name||!id||!url){setMsg("Fill name, short id and card link.");return;}var r=await sb.from("cloudprox_links").upsert({id:id,name:name,url:url});if(r.error){setMsg("Save failed: "+r.error.message);return;}setMsg("Saved ✓ "+shortUrl(id));loadList();}
+async function delLink(id){if(!confirm("Delete "+id+"?"))return;var r=await sb.from("cloudprox_links").delete().eq("id",id);if(r.error){setMsg("Delete failed: "+r.error.message);return;}setMsg("Deleted "+id);loadList();}
+function copyText(t){navigator.clipboard.writeText(t);setMsg("Copied ✓ "+t);}
+async function loadList(){var r=await sb.from("cloudprox_links").select("*").order("created_at",{ascending:false});var box=document.getElementById("list");box.innerHTML="";if(r.error){setMsg("Load failed: "+r.error.message);return;}(r.data||[]).forEach(function(row){var div=document.createElement("div");div.className="card";var su=shortUrl(row.id);div.innerHTML="<div class='row'><div class='qr' id='qr-"+row.id+"'></div><div style='flex:1;min-width:220px'><b></b><br><small></small><br><button onclick=\"copyText('"+su+"')\">Copy Link</button><button class='alt' onclick=\"window.open('"+su+"','_blank')\">Open</button><button class='alt' onclick=\"delLink('"+row.id+"')\">Delete</button></div></div>";div.querySelector("b").textContent=row.name;div.querySelector("small").textContent=su;box.appendChild(div);new QRCode(document.getElementById("qr-"+row.id),{text:su,width:140,height:140,correctLevel:QRCode.CorrectLevel.H});});}
+sb.auth.getSession().then(function(r){if(r.data.session)showAdmin();});
+</script></body></html>
