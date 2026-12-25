@@ -40,5 +40,20 @@ async function saveLink(){var name=document.getElementById("name").value.trim();
 async function delLink(id){if(!confirm("Delete "+id+"?"))return;var r=await sb.from("cloudprox_links").delete().eq("id",id);if(r.error){setMsg("Delete failed: "+r.error.message);return;}setMsg("Deleted "+id);loadList();}
 function copyText(t){navigator.clipboard.writeText(t);setMsg("Copied ✓ "+t);}
 async function loadList(){var r=await sb.from("cloudprox_links").select("*").order("created_at",{ascending:false});var box=document.getElementById("list");box.innerHTML="";if(r.error){setMsg("Load failed: "+r.error.message);return;}(r.data||[]).forEach(function(row){var div=document.createElement("div");div.className="card";var su=shortUrl(row.id);div.innerHTML="<div class='row'><div class='qr' id='qr-"+row.id+"'></div><div style='flex:1;min-width:220px'><b></b><br><small></small><br><button onclick=\"copyText('"+su+"')\">Copy Link</button><button class='alt' onclick=\"window.open('"+su+"','_blank')\">Open</button><button class='alt' onclick=\"delLink('"+row.id+"')\">Delete</button></div></div>";div.querySelector("b").textContent=row.name;div.querySelector("small").textContent=su;box.appendChild(div);new QRCode(document.getElementById("qr-"+row.id),{text:su,width:140,height:140,correctLevel:QRCode.CorrectLevel.H});});}
+
+function downloadQR(id,name){
+  var box=document.getElementById("qr-"+id);
+  var img=box.querySelector("img")||box.querySelector("canvas");
+  var c=document.createElement("canvas");c.width=740;c.height=850;
+  var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,740,850);
+  x.drawImage(img,20,20,700,700);
+  x.beginPath();x.arc(370,370,82,0,Math.PI*2);x.fillStyle="#040a20";x.fill();
+  x.lineWidth=6;x.strokeStyle="#d4af37";x.stroke();
+  x.fillStyle="#ffffff";x.font="bold 34px Arial";x.textAlign="center";
+  x.fillText("GEMZ",370,382);
+  x.fillStyle="#000000";x.font="bold 40px Arial";
+  x.fillText(name,370,795);
+  var a=document.createElement("a");a.download="cloudprox-qr-"+id+".png";a.href=c.toDataURL("image/png");a.click();
+}
 sb.auth.getSession().then(function(r){if(r.data.session)showAdmin();});
 </script></body></html>
