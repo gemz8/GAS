@@ -544,6 +544,7 @@
               <div class="share-actions">
                 <button class="gold-btn" type="button" id="qrBtn"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Show QR Code</button>
                 <button class="ghost-btn" type="button" id="nativeShareBtn"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>
+                <button class="gold-btn" type="button" id="makeShortBtn">Make Short Link + QR</button>
                 <button class="ghost-btn" type="button" id="openVisitorBtn"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open Visitor Card</button>
               </div>
             </div>
@@ -1190,6 +1191,10 @@
         }
         $("copyLinkBtn").addEventListener("click", function () { copyText($("shareLink").value); });
         $("nativeShareBtn").addEventListener("click", nativeShare);
+        $("makeShortBtn").addEventListener("click", function () {
+          var u = "https://aistudio.gemz.lk/cloudprox-links.html?name=" + encodeURIComponent(ownerData.name || "") + "&url=" + encodeURIComponent(shareLink(ownerData));
+          window.open(u, "_blank", "noopener");
+        });
         $("openVisitorBtn").addEventListener("click", function () {
           window.open(shareLink(ownerData), "_blank", "noopener");
         });

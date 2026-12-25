@@ -55,5 +55,8 @@ function downloadQR(id,name){
   x.fillText(name,370,795);
   var a=document.createElement("a");a.download="cloudprox-qr-"+id+".png";a.href=c.toDataURL("image/png");a.click();
 }
+var qp=new URLSearchParams(location.search);
+if(qp.get("name"))document.getElementById("name").value=qp.get("name");
+if(qp.get("url"))document.getElementById("url").value=qp.get("url");
 sb.auth.getSession().then(function(r){if(r.data.session)showAdmin();});
 </script></body></html>
