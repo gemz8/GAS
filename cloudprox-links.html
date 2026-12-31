@@ -10,10 +10,16 @@ body{background:#040a20;color:#e8ecff;font-family:Arial,sans-serif;margin:0;padd
 .card{background:#0a1430;border:1px solid #d4af37;border-radius:16px;padding:18px;margin:14px 0}
 label{display:block;margin:10px 0 4px;color:#9db4ff;font-size:13px}
 input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #334;background:#060d26;color:#fff}
+input[type=file]{padding:9px}
 button{background:#d4af37;color:#040a20;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
 button.alt{background:#16265c;color:#fff}.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.qr{background:#fff;padding:8px;border-radius:8px}.qr img,.qr canvas{display:block}
+.qr{position:relative;background:#fff;padding:8px;border-radius:8px;flex:none}.qr img,.qr canvas{display:block}
+.qr .centre{position:absolute;left:50%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:#040a20;border:2px solid #d4af37;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr .centre img{max-width:88%;max-height:88%;object-fit:contain}
+.qr .centre span{color:#fff;font-weight:bold;font-size:8px}
+.logoPrev{max-width:180px;max-height:80px;background:#040a20;border:1px solid #d4af37;border-radius:10px;padding:6px;margin-top:8px;display:none}
 small{color:#9db4ff;word-break:break-all}#msg{color:#7dffb0;min-height:20px}
+.hint{color:#9db4ff;font-size:12px;margin-top:6px}
 </style></head><body><div class="wrap">
 <h1>CloudProX Links</h1>
 <div class="card" id="loginBox">
@@ -23,7 +29,11 @@ small{color:#9db4ff;word-break:break-all}#msg{color:#7dffb0;min-height:20px}
 <div class="card" id="addBox" style="display:none">
 <label>Customer name</label><input id="name" placeholder="Example: Sharik Sailani">
 <label>Short id (small letters, no space)</label><input id="cid" placeholder="Example: sharik">
-<label>Card link (paste full CloudProX link)</label><input id="url" placeholder="https://gemz8.github.io/CloudProX/?c=...">
+<label>Card link (paste full CloudProX link)</label><input id="url" placeholder="https://aistudio.gemz.lk/cloudprox.html?c=...">
+<label>Company logo for QR centre (optional)</label>
+<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="logoPrev" class="logoPrev" alt="Company logo preview">
+<div class="hint">If no logo is uploaded here, the QR centre uses the company logo already uploaded on that customer's CloudProX card. GEMZ is only used when the card has no logo.</div>
 <button onclick="saveLink()">Save Link</button>
 <button class="alt" onclick="logout()">Logout</button></div>
 <div id="msg"></div><div id="list"></div></div>
@@ -31,29 +41,162 @@ small{color:#9db4ff;word-break:break-all}#msg{color:#7dffb0;min-height:20px}
 var SB_URL="https://hkdgsmfhpjqqhdejoefr.supabase.co";
 var SB_KEY="sb_publishable_ypWNZyPv9Dnw5yT-5aUV8w_71D3Peu9";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
+var pendingLogo="";
 function shortUrl(id){return "https://aistudio.gemz.lk/card.html?id="+id;}
 function setMsg(t){document.getElementById("msg").textContent=t;}
+function isHttp(v){return typeof v==="string"&&/^https?:\/\//i.test(v);}
+/* The CloudProX card link (?c=...) already carries the uploaded logos:
+   cl = company logo, lg = profile logo. Read them so the QR centre shows
+   that company's logo, not GEMZ. */
+function logoFromCardLink(url){
+  try{
+    var c=new URL(url).searchParams.get("c");
+    if(!c)return "";
+    var b64=c.replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4)b64+="=";
+    var o=JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(isHttp(o.cl))return o.cl;
+    if(isHttp(o.lg))return o.lg;
+  }catch(e){}
+  return "";
+}
+function storedLogo(id){try{return localStorage.getItem("cpx_logo_"+id)||"";}catch(e){return "";}}
+function storeLogo(id,v){try{if(v)localStorage.setItem("cpx_logo_"+id,v);else localStorage.removeItem("cpx_logo_"+id);}catch(e){}}
+function logoFor(row){return storedLogo(row.id)||(isHttp(row.logo)?row.logo:"")||logoFromCardLink(row.url);}
+function readLogoFile(file,done){
+  var img=new Image(),obj=URL.createObjectURL(file);
+  img.onload=function(){
+    var max=400,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    var c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+    c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(obj);
+    done(c.toDataURL("image/png"));
+  };
+  img.onerror=function(){URL.revokeObjectURL(obj);setMsg("That logo image could not be read. Try PNG, JPG or WEBP.");};
+  img.src=obj;
+}
+document.getElementById("logoFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  readLogoFile(f,function(data){
+    pendingLogo=data;
+    var p=document.getElementById("logoPrev");p.src=data;p.style.display="block";
+    setMsg("Company logo ready ✓ Save Link to use it in the QR centre.");
+  });
+});
 async function login(){var r=await sb.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("pass").value});if(r.error){setMsg("Login failed: "+r.error.message);return;}showAdmin();}
 async function logout(){await sb.auth.signOut();location.reload();}
 function showAdmin(){document.getElementById("loginBox").style.display="none";document.getElementById("addBox").style.display="block";loadList();}
-async function saveLink(){var name=document.getElementById("name").value.trim();var id=document.getElementById("cid").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");var url=document.getElementById("url").value.trim();if(!name||!id||!url){setMsg("Fill name, short id and card link.");return;}var r=await sb.from("cloudprox_links").upsert({id:id,name:name,url:url});if(r.error){setMsg("Save failed: "+r.error.message);return;}setMsg("Saved ✓ "+shortUrl(id));loadList();}
-async function delLink(id){if(!confirm("Delete "+id+"?"))return;var r=await sb.from("cloudprox_links").delete().eq("id",id);if(r.error){setMsg("Delete failed: "+r.error.message);return;}setMsg("Deleted "+id);loadList();}
+async function saveLink(){
+  var name=document.getElementById("name").value.trim();
+  var id=document.getElementById("cid").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");
+  var url=document.getElementById("url").value.trim();
+  if(!name||!id||!url){setMsg("Fill name, short id and card link.");return;}
+  var row={id:id,name:name,url:url};
+  var r;
+  if(pendingLogo){
+    r=await sb.from("cloudprox_links").upsert(Object.assign({logo:pendingLogo},row));
+    if(r.error)r=await sb.from("cloudprox_links").upsert(row);
+    if(!r.error)storeLogo(id,pendingLogo);
+  }else{
+    r=await sb.from("cloudprox_links").upsert(row);
+  }
+  if(r.error){setMsg("Save failed: "+r.error.message);return;}
+  pendingLogo="";
+  document.getElementById("logoFile").value="";
+  document.getElementById("logoPrev").style.display="none";
+  setMsg("Saved ✓ "+shortUrl(id));
+  loadList();
+}
+async function delLink(id){if(!confirm("Delete "+id+"?"))return;var r=await sb.from("cloudprox_links").delete().eq("id",id);if(r.error){setMsg("Delete failed: "+r.error.message);return;}storeLogo(id,"");setMsg("Deleted "+id);loadList();}
 function copyText(t){navigator.clipboard.writeText(t);setMsg("Copied ✓ "+t);}
-async function loadList(){var r=await sb.from("cloudprox_links").select("*").order("created_at",{ascending:false});var box=document.getElementById("list");box.innerHTML="";if(r.error){setMsg("Load failed: "+r.error.message);return;}(r.data||[]).forEach(function(row){var div=document.createElement("div");div.className="card";var su=shortUrl(row.id);div.innerHTML="<div class='row'><div class='qr' id='qr-"+row.id+"'></div><div style='flex:1;min-width:220px'><b></b><br><small></small><br><button onclick=\"copyText('"+su+"')\">Copy Link</button><button class='alt' onclick=\"window.open('"+su+"','_blank')\">Open</button><button class='alt' onclick=\"downloadQR('"+row.id+"','"+row.name+"')\">Download QR</button><button class='alt' onclick=\"delLink('"+row.id+"')\">Delete</button></div></div>";div.querySelector("b").textContent=row.name;div.querySelector("small").textContent=su;box.appendChild(div);new QRCode(document.getElementById("qr-"+row.id),{text:su,width:140,height:140,correctLevel:QRCode.CorrectLevel.H});});}
-
-function downloadQR(id,name){
-  var box=document.getElementById("qr-"+id);
-  var img=box.querySelector("img")||box.querySelector("canvas");
-  var c=document.createElement("canvas");c.width=740;c.height=850;
-  var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,740,850);
-  x.drawImage(img,20,20,700,700);
-  x.beginPath();x.arc(370,370,82,0,Math.PI*2);x.fillStyle="#040a20";x.fill();
-  x.lineWidth=6;x.strokeStyle="#d4af37";x.stroke();
-  x.fillStyle="#ffffff";x.font="bold 34px Arial";x.textAlign="center";
-  x.fillText("GEMZ",370,382);
-  x.fillStyle="#000000";x.font="bold 40px Arial";
-  x.fillText(name,370,795);
-  var a=document.createElement("a");a.download="cloudprox-qr-"+id+".png";a.href=c.toDataURL("image/png");a.click();
+function changeLogo(row){
+  var inp=document.createElement("input");inp.type="file";inp.accept="image/png,image/jpeg,image/webp";
+  inp.onchange=function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    readLogoFile(f,async function(data){
+      storeLogo(row.id,data);
+      var r=await sb.from("cloudprox_links").update({logo:data}).eq("id",row.id);
+      setMsg(r.error?"Logo saved in this browser ✓ Download QR will use it.":"Logo saved ✓ Download QR will use it.");
+      loadList();
+    });
+  };
+  inp.click();
+}
+async function loadList(){
+  var r=await sb.from("cloudprox_links").select("*").order("created_at",{ascending:false});
+  var box=document.getElementById("list");box.innerHTML="";
+  if(r.error){setMsg("Load failed: "+r.error.message);return;}
+  (r.data||[]).forEach(function(row){
+    var su=shortUrl(row.id),logo=logoFor(row);
+    var div=document.createElement("div");div.className="card";
+    div.innerHTML="<div class='row'><div class='qr' id='qr-"+row.id+"'></div>"+
+      "<div style='flex:1;min-width:220px'><b></b><br><small></small><br>"+
+      "<button data-a='copy'>Copy Link</button>"+
+      "<button class='alt' data-a='open'>Open</button>"+
+      "<button data-a='dl'>Download QR</button>"+
+      "<button class='alt' data-a='logo'>Change Logo</button>"+
+      (storedLogo(row.id)?"<button class='alt' data-a='unlogo'>Remove Logo</button>":"")+
+      "<button class='alt' data-a='del'>Delete</button>"+
+      "<div class='hint'></div></div></div>";
+    div.querySelector("b").textContent=row.name;
+    div.querySelector("small").textContent=su;
+    div.querySelector(".hint").textContent=logo?"QR centre: company logo ✓":"QR centre: GEMZ (no logo on this card yet — use Change Logo)";
+    div.querySelector("[data-a=copy]").onclick=function(){copyText(su);};
+    div.querySelector("[data-a=open]").onclick=function(){window.open(su,"_blank");};
+    div.querySelector("[data-a=dl]").onclick=function(){downloadQR(row);};
+    div.querySelector("[data-a=logo]").onclick=function(){changeLogo(row);};
+    var un=div.querySelector("[data-a=unlogo]");
+    if(un)un.onclick=function(){storeLogo(row.id,"");setMsg("Uploaded logo removed. QR centre will use the card logo.");loadList();};
+    div.querySelector("[data-a=del]").onclick=function(){delLink(row.id);};
+    box.appendChild(div);
+    var qrBox=document.getElementById("qr-"+row.id);
+    new QRCode(qrBox,{text:su,width:140,height:140,correctLevel:QRCode.CorrectLevel.H});
+    var centre=document.createElement("div");centre.className="centre";
+    if(logo){var im=document.createElement("img");im.alt="";im.src=logo;centre.appendChild(im);}
+    else centre.innerHTML="<span>GEMZ</span>";
+    qrBox.appendChild(centre);
+  });
+}
+function downloadQR(row){
+  var box=document.getElementById("qr-"+row.id);
+  var img=box.querySelector(":scope > img")||box.querySelector(":scope > canvas");
+  var logo=logoFor(row);
+  function draw(logoImg){
+    var c=document.createElement("canvas");c.width=740;c.height=850;
+    var x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,740,850);
+    x.drawImage(img,20,20,700,700);
+    var cx=370,cy=370,r=80;
+    x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fillStyle="#040a20";x.fill();
+    x.lineWidth=6;x.strokeStyle="#d4af37";x.stroke();
+    if(logoImg){
+      x.save();
+      x.beginPath();x.arc(cx,cy,r-4,0,Math.PI*2);x.clip();
+      var lw=r*1.72,lh=logoImg.naturalHeight*lw/Math.max(1,logoImg.naturalWidth);
+      if(lh>r*1.2){lh=r*1.2;lw=logoImg.naturalWidth*lh/Math.max(1,logoImg.naturalHeight);}
+      x.drawImage(logoImg,cx-lw/2,cy-lh/2,lw,lh);
+      x.restore();
+    }else{
+      x.fillStyle="#ffffff";x.font="bold 34px Arial";x.textAlign="center";
+      x.fillText("GEMZ",cx,cy+12);
+    }
+    x.fillStyle="#000000";x.textAlign="center";
+    var size=40;x.font="bold "+size+"px Arial";
+    while(x.measureText(row.name).width>700&&size>18){size-=2;x.font="bold "+size+"px Arial";}
+    x.fillText(row.name,370,795);
+    try{
+      var a=document.createElement("a");a.download="cloudprox-qr-"+row.id+".png";a.href=c.toDataURL("image/png");a.click();
+    }catch(e){
+      setMsg("Logo could not be put in the QR from its link. Use Change Logo and upload the logo file here, then Download QR again.");
+    }
+  }
+  if(!logo){draw(null);return;}
+  var li=new Image();
+  if(isHttp(logo))li.crossOrigin="anonymous";
+  li.onload=function(){draw(li);};
+  li.onerror=function(){setMsg("Company logo did not load. Use Change Logo and upload the logo file here, then Download QR again.");};
+  li.src=logo;
 }
 var qp=new URLSearchParams(location.search);
 if(qp.get("name"))document.getElementById("name").value=qp.get("name");
